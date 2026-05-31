@@ -1,0 +1,295 @@
+﻿[
+    {
+        "id":  "T1566",
+        "name":  "Phishing",
+        "tactic":  "Initial Access",
+        "summary":  "Use deceptive messages, links, or attachments to trick users into opening content, visiting a site, or giving up credentials.",
+        "source_url":  "https://attack.mitre.org/techniques/T1566/",
+        "description":  "Adversaries send phishing messages to gain access to victim systems. Phishing is typically carried out by email, but can also use SMS, social media, and voice calls. Messages contain malicious attachments or links that deliver malware when opened, or direct victims to credential-harvesting sites. Spear-phishing targets specific individuals. A watering hole attack is also categorized here when the intent is to target known visitors of a site.",
+        "detection_notes":  "Monitor email gateways for suspicious attachments, links to new domains, and spoofed sender addresses. Inspect process creation events for documents spawning script interpreters.",
+        "procedure_examples":  "Attacker emailed a malicious Word document with embedded macro. Victim received a PDF lure linking to a credential harvesting page. Spoofed HR email prompted staff to open an Excel file with a malicious macro.",
+        "confusable_with":  [
+                                "T1078",
+                                "T1190"
+                            ],
+        "confusable_notes":  "T1078 applies when stolen credentials are used to authenticate â€” phishing is the delivery that enables T1078, not T1078 itself. T1190 applies when a vulnerability in a public-facing service is exploited directly; phishing requires user interaction."
+    },
+    {
+        "id":  "T1190",
+        "name":  "Exploit Public-Facing Application",
+        "tactic":  "Initial Access",
+        "summary":  "Exploit an internet-facing application or service to gain access without requiring user interaction.",
+        "source_url":  "https://attack.mitre.org/techniques/T1190/",
+        "description":  "Adversaries exploit weaknesses in internet-facing applications such as web servers, VPN gateways, mail servers, and customer portals to gain initial access. Common exploitation types include SQL injection, remote code execution (RCE), path traversal, deserialization flaws, authentication bypass, and server-side request forgery (SSRF). The adversary does not need the victim to take any action â€” the vulnerability exists in the exposed service itself.",
+        "detection_notes":  "Monitor web application logs for crafted or anomalous HTTP requests. Alert on exploit signatures such as SQL metacharacters or JNDI strings. Track unexpected process spawning from web server processes.",
+        "procedure_examples":  "Attacker exploited SQL injection in a public customer portal. Unpatched Apache Struts server was targeted with a known RCE CVE. VPN gateway buffer overflow was used to gain unauthenticated code execution. Authentication bypass flaw in Citrix gateway was exploited.",
+        "confusable_with":  [
+                                "T1566",
+                                "T1078"
+                            ],
+        "confusable_notes":  "T1566 requires user interaction (clicking, opening a file); T1190 exploits a service directly with no user action needed. T1078 uses valid credentials to authenticate; T1190 bypasses authentication via a software flaw."
+    },
+    {
+        "id":  "T1078",
+        "name":  "Valid Accounts",
+        "tactic":  "Initial Access",
+        "summary":  "Abuse legitimate credentials or accounts for access, persistence, privilege use, or lateral movement.",
+        "source_url":  "https://attack.mitre.org/techniques/T1078/",
+        "description":  "Adversaries obtain and abuse credentials of existing accounts to gain access. Credentials may come from data breaches, phishing, credential dumping, or default/unchanged passwords. This covers local accounts, domain accounts, cloud accounts, and service accounts. The adversary authenticates legitimately â€” no vulnerability is exploited. Also used for privilege escalation and lateral movement when elevated credentials are reused across systems.",
+        "detection_notes":  "Alert on logins from unusual geolocations, impossible travel, off-hours access, and use of dormant or service accounts. Monitor for authentication events with valid credentials from unexpected source IPs.",
+        "procedure_examples":  "Attacker authenticated to corporate VPN using credentials stolen in a prior data breach. Office 365 logins succeeded from unusual countries using valid employee passwords. Default vendor credentials were used on a network management device. A dormant IT service account was used to authenticate to the domain controller.",
+        "confusable_with":  [
+                                "T1566",
+                                "T1190",
+                                "T1021"
+                            ],
+        "confusable_notes":  "T1566 delivers phishing to harvest credentials; T1078 is using those credentials afterward. T1190 exploits a software vulnerability; T1078 uses a legitimate password. T1021 describes the remote service protocol used to connect; T1078 is the credential enabling that access."
+    },
+    {
+        "id":  "T1059",
+        "name":  "Command and Scripting Interpreter",
+        "tactic":  "Execution",
+        "summary":  "Execute commands or scripts through a command or scripting interpreter such as cmd, bash, or other shells.",
+        "source_url":  "https://attack.mitre.org/techniques/T1059/",
+        "description":  "Adversaries abuse command and script interpreters to execute commands, scripts, or binaries. This includes Windows Command Shell (cmd.exe), Unix shells (bash, sh, zsh), VBScript, JScript, Python, Perl, Ruby, Lua, AutoIt, and other scripting engines. Use sub-technique T1059.001 when PowerShell is explicitly the interpreter. This parent covers all interpreters that are not PowerShell.",
+        "detection_notes":  "Monitor process creation for cmd.exe, wscript.exe, cscript.exe, bash, python with unusual parent processes. Alert on scripts executed from temp directories or user profile paths.",
+        "procedure_examples":  "Attacker used cmd.exe to enumerate files and stage data. Malicious VBScript embedded in an Office document executed via Windows Script Host. A bash script opened a reverse shell to the C2 server. Python script performed network reconnaissance on the internal network.",
+        "confusable_with":  [
+                                "T1059.001"
+                            ],
+        "confusable_notes":  "If the sentence explicitly names PowerShell, powershell.exe, Invoke-Expression, or -EncodedCommand, use T1059.001 instead. T1059 covers cmd.exe, bash, VBScript, JScript, Python, AutoIt, Lua, and any unspecified scripting engine."
+    },
+    {
+        "id":  "T1059.001",
+        "name":  "PowerShell",
+        "tactic":  "Execution",
+        "summary":  "Use PowerShell commands, scripts, or runspaces to execute malicious actions.",
+        "source_url":  "https://attack.mitre.org/techniques/T1059/001/",
+        "description":  "Adversaries abuse PowerShell for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in Windows. Common attack patterns: powershell.exe with -EncodedCommand or -Enc flag (base64-encoded commands), Invoke-Expression (IEX) to execute strings as code, Invoke-WebRequest or DownloadString for in-memory downloads, PowerShell remoting for lateral movement, and script block execution captured in Event ID 4104. PowerShell runspaces via .NET CLR also fall here even without spawning powershell.exe.",
+        "detection_notes":  "Enable PowerShell script block logging (Event ID 4104). Alert on -EncodedCommand usage, IEX in script blocks, and PowerShell spawning from Office or browser processes.",
+        "procedure_examples":  "powershell.exe -EncodedCommand executed a reflective DLL loader. Invoke-Mimikatz was run via a PowerShell script block. Cobalt Strike beacon was downloaded and loaded in memory using Invoke-Expression. PowerShell remoting ran commands on remote hosts across the network.",
+        "confusable_with":  [
+                                "T1059"
+                            ],
+        "confusable_notes":  "T1059.001 requires PowerShell specifically. If the sentence uses cmd.exe, bash, VBScript, Python, or a generic \u0027scripting engine\u0027 without naming PowerShell, use T1059 parent instead."
+    },
+    {
+        "id":  "T1053.005",
+        "name":  "Scheduled Task",
+        "tactic":  "Persistence",
+        "summary":  "Create, modify, or abuse Windows scheduled tasks to run malicious code.",
+        "source_url":  "https://attack.mitre.org/techniques/T1053/005/",
+        "description":  "Adversaries abuse the Windows Task Scheduler to schedule recurring or one-time execution of malicious code. Tasks can be created via schtasks.exe, AT.exe (legacy), PowerShell (New-ScheduledTask), or WMI. Malicious tasks may run at startup, on a schedule, or at user logon. Attackers also hijack existing legitimate tasks by modifying the task action. Task XML files are stored in C:\\Windows\\System32\\Tasks. The defining artifact is a Task Scheduler entry, not a registry Run key.",
+        "detection_notes":  "Monitor schtasks.exe and at.exe process creation. Audit Task Scheduler event logs (Event IDs 4698, 4702). Inspect new or modified XML task files in the Tasks directory.",
+        "procedure_examples":  "schtasks /create registered a malicious DLL to run at startup. An existing scheduled task was modified to append a malicious executable. A hidden Task Scheduler entry periodically beaconed to the C2 server. AT.exe scheduled a download cradle to run every morning.",
+        "confusable_with":  [
+                                "T1547.001"
+                            ],
+        "confusable_notes":  "T1547.001 uses Registry Run keys or the Startup folder. T1053.005 uses Task Scheduler. If the sentence mentions schtasks, AT.exe, Task Scheduler, or an XML task file â€” use T1053.005. If it mentions HKCU\\...\\Run, RunOnce, or Startup folder â€” use T1547.001."
+    },
+    {
+        "id":  "T1547.001",
+        "name":  "Registry Run Keys / Startup Folder",
+        "tactic":  "Persistence",
+        "summary":  "Configure Run keys or Startup folder items so code launches automatically at logon or boot.",
+        "source_url":  "https://attack.mitre.org/techniques/T1547/001/",
+        "description":  "Adversaries achieve persistence by adding programs to Registry Run keys or the Windows Startup folder, causing execution at user logon or system boot. Key registry locations: HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run, HKLM\\...\\Run, RunOnce variants, Winlogon key (Shell or Userinit values), and UserInitMprLogonScript. The Windows Startup folder (shell:startup) also causes programs to execute at logon. The mechanism is registry or filesystem, not Task Scheduler.",
+        "detection_notes":  "Monitor registry modifications to Run/RunOnce keys and Winlogon. Alert on new files placed in Startup folder paths. Correlate with process creation events at logon time.",
+        "procedure_examples":  "Malware added an entry to HKCU\\...\\Run pointing to a temp directory executable. A shortcut was placed in the user\u0027s Startup folder to launch a RAT at logon. RunOnce key was written to execute a PowerShell payload on next boot. Winlogon Shell value was hijacked to run malware at login.",
+        "confusable_with":  [
+                                "T1112",
+                                "T1053.005"
+                            ],
+        "confusable_notes":  "T1112 modifies registry for other purposes (UAC, WDigest, config storage) â€” not specifically for logon/boot execution. T1547.001 specifically modifies Run keys or Startup folder for persistence at logon. T1053.005 uses Task Scheduler, not Run keys."
+    },
+    {
+        "id":  "T1543.003",
+        "name":  "Windows Service",
+        "tactic":  "Persistence",
+        "summary":  "Create or modify Windows services so malicious code runs as a service.",
+        "source_url":  "https://attack.mitre.org/techniques/T1543/003/",
+        "description":  "Adversaries create or modify Windows services to persist and execute malicious payloads. Services run under elevated privileges and can restart automatically on boot. Creation methods: sc.exe, PowerShell New-Service, WMI Win32_Service, or direct registry modification of HKLM\\SYSTEM\\CurrentControlSet\\Services. Service hijacking overwrites the ImagePath of an existing legitimate service with the malware path. Malicious kernel drivers registered as services also fall here.",
+        "detection_notes":  "Monitor sc.exe with create or config verbs. Alert on registry modifications to Services subkeys with new ImagePath values pointing to unusual locations. Check for new service registrations via Event ID 7045.",
+        "procedure_examples":  "sc.exe /create registered a malicious executable to run at system boot. A rootkit installed a kernel-mode driver registered as a Windows service. An existing service\u0027s binary path was overwritten with the malware path. The Service Control Manager was used remotely to install a service on a target host.",
+        "confusable_with":  [
+                                "T1547.001",
+                                "T1112"
+                            ],
+        "confusable_notes":  "T1547.001 uses Run keys or Startup folder; T1543.003 uses service registration. T1112 is general registry modification; T1543.003 specifically creates or modifies service entries for execution."
+    },
+    {
+        "id":  "T1003",
+        "name":  "OS Credential Dumping",
+        "tactic":  "Credential Access",
+        "summary":  "Dump credentials from operating system credential stores such as SAM, NTDS, or related components.",
+        "source_url":  "https://attack.mitre.org/techniques/T1003/",
+        "description":  "Adversaries dump credentials from OS components. Sources include: SAM database (local account NTLM hashes), NTDS.dit on domain controllers (all domain account hashes), Windows Credential Manager, registry hive exports (SYSTEM + SAM + SECURITY), and DCSync (impersonating a DC via replication protocol to pull password hashes remotely). Tools include Mimikatz, impacket secretsdump, CrackMapExec, and ntdsutil. Use sub-technique T1003.001 when LSASS process memory is specifically the target.",
+        "detection_notes":  "Alert on ntdsutil, vssadmin, and Volume Shadow Copy usage. Monitor for reg.exe save commands targeting SAM/SYSTEM/SECURITY. Detect DCSync via Event ID 4662 with replication directory changes.",
+        "procedure_examples":  "Adversary used Mimikatz to dump NTLM hashes from SAM. NTDS.dit was extracted via Volume Shadow Copy and ntdsutil. DCSync impersonated a domain controller to pull all domain account hashes. Registry hive files were exported with reg.exe for offline credential cracking.",
+        "confusable_with":  [
+                                "T1003.001"
+                            ],
+        "confusable_notes":  "T1003.001 specifically targets LSASS process memory (procdump on lsass.exe, sekurlsa::logonpasswords, comsvcs MiniDump). T1003 parent covers SAM, NTDS.dit, DCSync, Credential Manager, and registry hive exports â€” anything that does not specifically involve reading LSASS process memory."
+    },
+    {
+        "id":  "T1003.001",
+        "name":  "LSASS Memory",
+        "tactic":  "Credential Access",
+        "summary":  "Access or dump LSASS process memory to extract credentials.",
+        "source_url":  "https://attack.mitre.org/techniques/T1003/001/",
+        "description":  "Adversaries target the LSASS process memory to extract credentials. LSASS holds NTLM hashes, Kerberos tickets, and (if WDigest is enabled) plaintext passwords for active sessions. Attack methods: procdump.exe or Task Manager minidump targeting lsass.exe, Mimikatz sekurlsa::logonpasswords, comsvcs.dll MiniDump via rundll32, direct OpenProcess API access to lsass.exe with PROCESS_VM_READ, and BYOVD (Bring Your Own Vulnerable Driver) to bypass Protected Process Light.",
+        "detection_notes":  "Alert on processes accessing lsass.exe memory (Sysmon Event ID 10). Monitor procdump.exe targeting lsass. Detect rundll32 invoking comsvcs.dll. Alert on PPL bypass patterns.",
+        "procedure_examples":  "procdump.exe -ma lsass.exe created a full memory dump for offline extraction. Mimikatz sekurlsa::logonpasswords extracted credentials from LSASS. comsvcs.dll MiniDump was called via rundll32 to dump LSASS without a known tool. A signed vulnerable driver was used to bypass PPL and read LSASS memory.",
+        "confusable_with":  [
+                                "T1003"
+                            ],
+        "confusable_notes":  "T1003.001 requires explicit LSASS process memory access: procdump targeting lsass.exe, sekurlsa module, comsvcs MiniDump. If the sentence describes SAM, NTDS.dit, registry hives, DCSync, or Credential Manager â€” use T1003 parent."
+    },
+    {
+        "id":  "T1558.003",
+        "name":  "Kerberoasting",
+        "tactic":  "Credential Access",
+        "summary":  "Request Kerberos service tickets for SPN-enabled accounts and crack them offline.",
+        "source_url":  "https://attack.mitre.org/techniques/T1558/003/",
+        "description":  "Adversaries abuse Kerberos to obtain service account credentials offline. Any authenticated domain user can request TGS (service) tickets for any account with a registered Service Principal Name (SPN). Tickets are encrypted with the service account password hash. Attackers extract the ticket material and crack the hash offline using hashcat or John the Ripper. No elevated privileges are required. Tools: Rubeus, Invoke-Kerberoast, impacket GetUserSPNs.py. The attack typically involves: enumerate accounts with SPNs via LDAP, request TGS tickets, export hashes, crack offline.",
+        "detection_notes":  "Alert on a single user account requesting TGS tickets for many service accounts rapidly. Monitor for RC4 (etype 23) TGS requests which indicate easier-to-crack tickets.",
+        "procedure_examples":  "Rubeus kerberoast /all enumerated and requested all TGS tickets. Invoke-Kerberoast harvested service ticket hashes for offline cracking. LDAP was queried for all accounts with SPNs, followed by targeted Kerberos ticket requests. RC4-encrypted service tickets were cracked with hashcat to recover service account passwords.",
+        "confusable_with":  [
+                                "T1003",
+                                "T1087"
+                            ],
+        "confusable_notes":  "T1003 dumps credentials from OS memory or files; Kerberoasting requests service tickets through the legitimate Kerberos protocol. T1087 enumerates accounts via LDAP â€” Kerberoasting may start with LDAP SPN enumeration but the defining action is the TGS ticket request and offline cracking."
+    },
+    {
+        "id":  "T1562.001",
+        "name":  "Impair Defenses",
+        "tactic":  "Defense Evasion",
+        "summary":  "Disable, weaken, or tamper with defensive tools and protections to reduce detection.",
+        "source_url":  "https://attack.mitre.org/techniques/T1562/001/",
+        "description":  "Adversaries disable or tamper with security tools to evade detection. Actions include: stopping or disabling antivirus and EDR services, uninstalling security agents (running vendor uninstallers), adding exclusion paths to Windows Defender via Set-MpPreference or registry, clearing or disabling Windows Event Logs via wevtutil.exe, terminating security vendor processes by name, using BYOVD to kill EDR kernel drivers, and using Group Policy to disable defenses domain-wide. This technique is commonly performed immediately before ransomware deployment.",
+        "detection_notes":  "Alert on security service stops (Event ID 7036). Monitor wevtutil.exe for log clearing. Detect Defender exclusion policy changes. Alert on processes terminating AV/EDR executables by name.",
+        "procedure_examples":  "Set-MpPreference -DisableRealtimeMonitoring $true disabled Windows Defender before payload deployment. The attacker ran the EDR vendor\u0027s uninstaller with admin rights. A batch script terminated all processes matching known AV vendor names. Group Policy was used to push a policy disabling Defender across all workstations.",
+        "confusable_with":  [
+                                "T1112"
+                            ],
+        "confusable_notes":  "T1562.001 specifically impairs a security control (AV, EDR, firewall, logging). T1112 is general registry modification for other purposes (UAC bypass, config storage, WDigest). When registry is modified specifically to disable Defender (DisableAntiSpyware, DisableRealtimeMonitoring), the primary technique is T1562.001."
+    },
+    {
+        "id":  "T1112",
+        "name":  "Modify Registry",
+        "tactic":  "Defense Evasion",
+        "summary":  "Modify Windows Registry keys or values to support execution, evasion, persistence, or configuration.",
+        "source_url":  "https://attack.mitre.org/techniques/T1112/",
+        "description":  "Adversaries modify the Windows Registry to support other techniques or hide configuration. Purposes include: storing encoded payloads as registry values for fileless execution, modifying IFEO (Image File Execution Options) to hijack process execution, modifying AppInit_DLLs to inject a DLL into all processes, enabling WDigest authentication to cache plaintext credentials (UseLogonCredential DWORD), disabling UAC (EnableLUA DWORD), modifying COM object registrations for hijacking, and modifying BootExecute for boot-time execution. Does not cover Run key persistence (T1547.001) or service creation (T1543.003) when those are the explicit goals.",
+        "detection_notes":  "Monitor reg.exe and regedit.exe usage. Alert on writes to IFEO, AppInit_DLLs, BootExecute, and Winlogon. Sysmon Event ID 13 captures registry value sets.",
+        "procedure_examples":  "reg.exe set EnableLUA to 0 to disable UAC. IFEO registry key was modified to intercept a security tool\u0027s execution. AppInit_DLLs was modified to load a malicious DLL into all user32-linked processes. An encoded payload was stored in a registry value for later fileless loading.",
+        "confusable_with":  [
+                                "T1547.001",
+                                "T1543.003",
+                                "T1562.001"
+                            ],
+        "confusable_notes":  "T1547.001 is registry modification specifically for Run/RunOnce logon persistence. T1543.003 is registry modification specifically for service creation/modification. T1562.001 is registry modification specifically to disable security tools. T1112 covers all other registry modifications that do not fit those specific purposes."
+    },
+    {
+        "id":  "T1087",
+        "name":  "Account Discovery",
+        "tactic":  "Discovery",
+        "summary":  "Enumerate accounts, groups, or account attributes to understand the environment and target users.",
+        "source_url":  "https://attack.mitre.org/techniques/T1087/",
+        "description":  "Adversaries enumerate user accounts to identify targets for credential attacks and understand the environment. Methods include: \u0027net user /domain\u0027 and \u0027net localgroup administrators\u0027, \u0027whoami /all\u0027 for current user privileges and groups, Get-ADUser via PowerShell, LDAP queries for user objects, BloodHound/SharpHound user and group enumeration, querying password policies, and enumerating accounts with AdminSDHolder protection or delegation attributes. Account discovery typically precedes Kerberoasting, pass-the-hash, or credential reuse attacks.",
+        "detection_notes":  "Alert on net.exe with user and localgroup subcommands. Monitor LDAP queries retrieving large numbers of user objects. Detect Get-ADUser in PowerShell script blocks.",
+        "procedure_examples":  "\u0027net user /domain\u0027 enumerated all Active Directory user accounts. \u0027whoami /all\u0027 revealed the current user\u0027s group memberships and token privileges. Get-ADUser listed all accounts with last logon times and password expiry. BloodHound SharpHound mapped user accounts and privilege delegation paths.",
+        "confusable_with":  [
+                                "T1018"
+                            ],
+        "confusable_notes":  "T1087 discovers user accounts and their attributes. T1018 discovers remote hosts, computers, and network topology. \u0027net user\u0027, Get-ADUser, and user LDAP queries are T1087. Ping sweeps, nmap, \u0027net view\u0027, and computer LDAP queries are T1018."
+    },
+    {
+        "id":  "T1018",
+        "name":  "Remote System Discovery",
+        "tactic":  "Discovery",
+        "summary":  "Identify remote systems, hosts, or network topology inside the target environment.",
+        "source_url":  "https://attack.mitre.org/techniques/T1018/",
+        "description":  "Adversaries enumerate remote hosts and network topology to map the internal environment and identify lateral movement targets. Methods include: ICMP ping sweeps across subnets, nmap port/OS fingerprint scans, \u0027net view\u0027 to list computers in the domain, \u0027arp -a\u0027 and \u0027route print\u0027 to map the local network, reverse DNS (PTR) lookups, SNMP queries of network devices, Active Directory LDAP queries for computer objects (Get-ADComputer, Win32_ComputerSystem via WMI), and BloodHound computer enumeration. This builds an attack map of reachable systems.",
+        "detection_notes":  "Alert on ICMP sweep activity. Monitor for nmap execution. Detect \u0027net view\u0027 and LDAP queries for computer objects. Alert on ARP scanning and SNMP queries from unexpected hosts.",
+        "procedure_examples":  "A ping sweep across the /24 subnet identified live internal hosts. nmap scanned the corporate network for open ports and OS fingerprints. \u0027net view\u0027 listed all active computers in the domain. \u0027arp -a\u0027 and \u0027route print\u0027 revealed the network topology. WMI queries enumerated Win32_ComputerSystem instances across the domain.",
+        "confusable_with":  [
+                                "T1087"
+                            ],
+        "confusable_notes":  "T1018 discovers computers and network hosts. T1087 discovers user accounts and their attributes. Ping sweeps, nmap, \u0027net view\u0027, and computer LDAP queries map to T1018. \u0027net user\u0027, \u0027whoami\u0027, and user attribute queries map to T1087."
+    },
+    {
+        "id":  "T1021",
+        "name":  "Remote Services",
+        "tactic":  "Lateral Movement",
+        "summary":  "Use remote services such as RDP, SMB, WinRM, SSH, or similar protocols to access other systems.",
+        "source_url":  "https://attack.mitre.org/techniques/T1021/",
+        "description":  "Adversaries use valid accounts to log into remote services for lateral movement. Protocols include: RDP (Remote Desktop Protocol), SSH, SMB/Windows Admin Shares (ADMIN$, C$, IPC$), VNC, WinRM (Windows Remote Management / PowerShell Remoting), DCOM, WMI remote execution, and PsExec (SMB-based remote service execution). The defining behavior is accessing or executing on a remote system via a network protocol. Credentials must be valid to authenticate. This is about remote access/execution, not about transferring a file.",
+        "detection_notes":  "Alert on RDP logins (Event ID 4624 type 10) from unusual source hosts. Monitor SMB admin share access. Detect WMI and DCOM lateral movement patterns in network logs.",
+        "procedure_examples":  "RDP was used to connect from a compromised workstation to a domain server. SSH authenticated to multiple internal hosts using harvested credentials. PsExec deployed commands on multiple workstations via SMB. WMI executed commands remotely across the network. WinRM ran PowerShell commands on a high-value target.",
+        "confusable_with":  [
+                                "T1570",
+                                "T1078"
+                            ],
+        "confusable_notes":  "T1021 is remote access or remote execution via a network service. T1570 is copying tool files to another internal system. T1078 is the credential aspect enabling the remote service connection. If a tool binary is being copied between hosts rather than commands being executed, prefer T1570."
+    },
+    {
+        "id":  "T1570",
+        "name":  "Lateral Tool Transfer",
+        "tactic":  "Lateral Movement",
+        "summary":  "Transfer tools or payloads between already-compromised internal systems.",
+        "source_url":  "https://attack.mitre.org/techniques/T1570/",
+        "description":  "Adversaries transfer tools or payloads between systems within a compromised environment. The source is an already-compromised internal system â€” not the attacker\u0027s external infrastructure (that is T1105). Methods: copying files to SMB administrative shares (ADMIN$, C$) via net use, robocopy, or xcopy; staging tools on writable network shares; using custom implant file upload features; distributing binaries via IT deployment scripts. The defining feature is an internal-to-internal file transfer of attack tooling.",
+        "detection_notes":  "Monitor for file creation on administrative shares from unexpected source hosts. Alert on xcopy, robocopy, and net use referencing remote ADMIN$ or C$ shares.",
+        "procedure_examples":  "Mimikatz was copied to a remote host via SMB administrative share. xcopy transferred malicious executables between compromised internal systems. A Cobalt Strike beacon pushed additional tools to an internal pivot host. The ransomware binary was distributed to all workstations via a writable file server share.",
+        "confusable_with":  [
+                                "T1105",
+                                "T1021"
+                            ],
+        "confusable_notes":  "T1570 is internal-to-internal tool transfer (between compromised hosts already inside the network). T1105 is external-to-internal tool transfer (attacker downloads a tool to the victim from outside). T1021 is remote access or execution, not file transfer specifically."
+    },
+    {
+        "id":  "T1071",
+        "name":  "Application Layer Protocol",
+        "tactic":  "Command and Control",
+        "summary":  "Use application-layer protocols such as HTTP, DNS, or other common protocols for command and control.",
+        "source_url":  "https://attack.mitre.org/techniques/T1071/",
+        "description":  "Adversaries use standard application layer protocols for command-and-control (C2) communications to blend in with normal network traffic. Common protocols: HTTP/HTTPS (most common), DNS (tunneling commands through DNS TXT records or subdomain labels), SMTP/email, IRC, WebSockets over port 443, and ICMP. The defining characteristic is the C2 channel itself â€” the attacker sends commands to the implant and receives beacon/status responses. This is distinct from T1105 (downloading a new tool) and T1041 (exfiltrating stolen data), which may use the same protocol but for different purposes.",
+        "detection_notes":  "Analyze DNS traffic for high-frequency queries or anomalously long subdomain labels. Alert on beaconing patterns in HTTPS traffic. Inspect HTTP user-agent strings. Monitor for unexpected outbound protocols.",
+        "procedure_examples":  "Malware beaconed to C2 via periodic HTTP POST requests to a CDN domain. DNS TXT record lookups received operator commands via DNS tunneling. IRC protocol relayed commands through a compromised legitimate server. ICMP echo reply packets carried XOR-encrypted commands back to the implant.",
+        "confusable_with":  [
+                                "T1105",
+                                "T1041"
+                            ],
+        "confusable_notes":  "T1071 is the ongoing C2 channel (receiving instructions, sending status). T1105 is using that channel to pull in a new tool or payload. T1041 is using that channel to push stolen data out. All three may use HTTPS â€” the direction and purpose distinguish them."
+    },
+    {
+        "id":  "T1105",
+        "name":  "Ingress Tool Transfer",
+        "tactic":  "Command and Control",
+        "summary":  "Bring tools, files, or payloads from external infrastructure into the victim environment.",
+        "source_url":  "https://attack.mitre.org/techniques/T1105/",
+        "description":  "Adversaries transfer tools or malware from external attacker-controlled sources into the compromised environment. The defining feature is the direction: external to internal. Methods include: certutil.exe with -urlcache or decode flags, BITSAdmin download jobs, PowerShell Invoke-WebRequest or DownloadString, wget or curl from Linux hosts, and custom downloaders. Sources include attacker-controlled HTTP/FTP servers, cloud storage (S3, Dropbox), public paste sites, and GitHub Gists. Steganographic payload delivery also falls here.",
+        "detection_notes":  "Alert on certutil.exe with URL arguments. Monitor BITSAdmin job creation. Detect PowerShell downloading from external URLs. Monitor outbound file download connections from unexpected processes.",
+        "procedure_examples":  "certutil.exe -urlcache -split downloaded a malicious executable from the internet. BITSAdmin created a job to download a second-stage payload from an external URL. PowerShell Invoke-WebRequest pulled a RAT from a paste site into a temp directory. A dropper fetched additional attack modules from an attacker-controlled S3 bucket.",
+        "confusable_with":  [
+                                "T1570",
+                                "T1071"
+                            ],
+        "confusable_notes":  "T1105 is external-to-internal (attacker downloads a tool to the victim from outside the network). T1570 is internal-to-internal (copying tools between already-compromised hosts inside the network). T1071 is the ongoing C2 channel; T1105 is a discrete event to retrieve a new tool payload."
+    },
+    {
+        "id":  "T1041",
+        "name":  "Exfiltration Over C2 Channel",
+        "tactic":  "Exfiltration",
+        "summary":  "Send stolen data out over an already-established command-and-control channel.",
+        "source_url":  "https://attack.mitre.org/techniques/T1041/",
+        "description":  "Adversaries steal data by sending it outbound over the already-established command-and-control channel. The same HTTP, HTTPS, DNS, WebSocket, or other protocol used for C2 is reused to exfiltrate collected data. Data is typically compressed and/or encrypted before sending. Many RATs multiplex command receipt and data exfiltration over a single persistent connection. The distinguishing feature from T1071 is that actual collected data (files, credentials, screenshots, keylogs) is leaving the victim network.",
+        "detection_notes":  "Baseline normal C2 traffic volume and alert on upload spikes. Inspect HTTP response or POST body sizes for anomalously large payloads. Monitor DNS query volume for encoding-sized subdomain labels.",
+        "procedure_examples":  "The RAT compressed and sent stolen documents through its existing HTTPS C2 channel. Screen captures and keylog data were uploaded to the C2 server via DNS tunnel. Sensitive email archives were streamed out through a reverse HTTPS tunnel. Stolen credentials were POSTed back using the same HTTP channel that received operator commands.",
+        "confusable_with":  [
+                                "T1071"
+                            ],
+        "confusable_notes":  "T1041 is data leaving the victim (exfiltration). T1071 is C2 commands arriving and status leaving. Both use the same protocol and channel. If the sentence emphasizes stolen files, collected credentials, screenshots, or keylogs being sent to the attacker â€” it is T1041, not T1071."
+    }
+]

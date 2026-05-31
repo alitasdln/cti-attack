@@ -1,0 +1,2637 @@
+﻿[
+    {
+        "id":  "cti_0001",
+        "cti_sentence":  "The threat actor sent spear-phishing emails containing a malicious Word document with an embedded macro to targeted employees.",
+        "gold_technique_id":  "T1566",
+        "gold_technique_name":  "Phishing",
+        "difficulty":  "easy",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Phishing via malicious email attachment is the defining behavior."
+    },
+    {
+        "id":  "cti_0002",
+        "cti_sentence":  "Users received a PDF-themed email lure that redirected them to a malicious installer.",
+        "gold_technique_id":  "T1566",
+        "gold_technique_name":  "Phishing",
+        "difficulty":  "easy",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Email lure and malicious link determine phishing."
+    },
+    {
+        "id":  "cti_0003",
+        "cti_sentence":  "A phishing campaign used spoofed HR emails to trick employees into opening a booby-trapped Excel spreadsheet.",
+        "gold_technique_id":  "T1566",
+        "gold_technique_name":  "Phishing",
+        "difficulty":  "easy",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Phishing is named explicitly."
+    },
+    {
+        "id":  "cti_0004",
+        "cti_sentence":  "The attackers registered a lookalike domain and sent emails directing staff to a credential harvesting site.",
+        "gold_technique_id":  "T1566",
+        "gold_technique_name":  "Phishing",
+        "difficulty":  "medium",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+                                "T1078"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Primary technique is phishing; harvested credentials may later lead to T1078 use."
+    },
+    {
+        "id":  "cti_0005",
+        "cti_sentence":  "An employee clicked a link in an email purporting to be from their bank; the page captured their login credentials.",
+        "gold_technique_id":  "T1566",
+        "gold_technique_name":  "Phishing",
+        "difficulty":  "medium",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+                                "T1078"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Credential harvesting via phishing email; primary action is phishing."
+    },
+    {
+        "id":  "cti_0006",
+        "cti_sentence":  "A threat actor delivered a remote access trojan by embedding a malicious link in a targeted phishing message sent via LinkedIn.",
+        "gold_technique_id":  "T1566",
+        "gold_technique_name":  "Phishing",
+        "difficulty":  "medium",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Spear-phishing via social media messaging."
+    },
+    {
+        "id":  "cti_0007",
+        "cti_sentence":  "A finance employee received an invoice-themed email and opened the attached PDF, which contained a JavaScript dropper.",
+        "gold_technique_id":  "T1566",
+        "gold_technique_name":  "Phishing",
+        "difficulty":  "medium",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Malicious attachment delivered via email is phishing."
+    },
+    {
+        "id":  "cti_0008",
+        "cti_sentence":  "Staff in the target organization received messages through a compromised vendor email account containing a download link to malware.",
+        "gold_technique_id":  "T1566",
+        "gold_technique_name":  "Phishing",
+        "difficulty":  "hard",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+                                "T1078"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "The vector is a phishing email sent from a compromised account; the initial access technique for the target is phishing."
+    },
+    {
+        "id":  "cti_0009",
+        "cti_sentence":  "A link in an email sent employees to a fake VPN portal, where their credentials were harvested.",
+        "gold_technique_id":  "T1566",
+        "gold_technique_name":  "Phishing",
+        "difficulty":  "hard",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+                                "T1078"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Email delivery is primary; credential use comes later."
+    },
+    {
+        "id":  "cti_0010",
+        "cti_sentence":  "A voicemail-themed email carried an HTML attachment that opened a counterfeit Microsoft 365 sign-in page and captured employee credentials.",
+        "gold_technique_id":  "T1566",
+        "gold_technique_name":  "Phishing",
+        "difficulty":  "hard",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+                                "T1078"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Email-delivered credential lure is primary."
+    },
+    {
+        "id":  "cti_0011",
+        "cti_sentence":  "Web application logs showed SQL injection against the customer portal, followed by unauthorized access to internal resources.",
+        "gold_technique_id":  "T1190",
+        "gold_technique_name":  "Exploit Public-Facing Application",
+        "difficulty":  "easy",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Internet-facing application exploitation drives the label."
+    },
+    {
+        "id":  "cti_0012",
+        "cti_sentence":  "A known remote code execution vulnerability in an unpatched Apache Struts server was used to gain an initial foothold.",
+        "gold_technique_id":  "T1190",
+        "gold_technique_name":  "Exploit Public-Facing Application",
+        "difficulty":  "easy",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "RCE via public-facing application vulnerability."
+    },
+    {
+        "id":  "cti_0013",
+        "cti_sentence":  "The adversary took advantage of a buffer overflow in the organization\u0027s externally accessible VPN gateway.",
+        "gold_technique_id":  "T1190",
+        "gold_technique_name":  "Exploit Public-Facing Application",
+        "difficulty":  "easy",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "VPN gateway is a public-facing application; buffer overflow exploitation."
+    },
+    {
+        "id":  "cti_0014",
+        "cti_sentence":  "Logs showed the attacker sending crafted HTTP requests to exploit a deserialization flaw in the company\u0027s customer portal.",
+        "gold_technique_id":  "T1190",
+        "gold_technique_name":  "Exploit Public-Facing Application",
+        "difficulty":  "medium",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Deserialization attack on a customer-facing web service."
+    },
+    {
+        "id":  "cti_0015",
+        "cti_sentence":  "The adversary chained an authentication bypass with a file upload vulnerability in the organization\u0027s public-facing CMS to deploy a web shell.",
+        "gold_technique_id":  "T1190",
+        "gold_technique_name":  "Exploit Public-Facing Application",
+        "difficulty":  "medium",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Chained exploitation of public CMS to establish a web shell."
+    },
+    {
+        "id":  "cti_0016",
+        "cti_sentence":  "The threat actor scanned the external attack surface and exploited an unpatched CVE in the company\u0027s Citrix gateway to bypass authentication.",
+        "gold_technique_id":  "T1190",
+        "gold_technique_name":  "Exploit Public-Facing Application",
+        "difficulty":  "medium",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+                                "T1078"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Authentication bypass via CVE exploitation; T1078 applies if legitimate credentials are used, not here."
+    },
+    {
+        "id":  "cti_0017",
+        "cti_sentence":  "The compromise originated from an XML external entity injection flaw in a REST API endpoint exposed to the internet.",
+        "gold_technique_id":  "T1190",
+        "gold_technique_name":  "Exploit Public-Facing Application",
+        "difficulty":  "medium",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "XXE injection via internet-exposed API."
+    },
+    {
+        "id":  "cti_0018",
+        "cti_sentence":  "Initial access came from pre-authentication code execution on the organization\u0027s email gateway after a zero-day was triggered.",
+        "gold_technique_id":  "T1190",
+        "gold_technique_name":  "Exploit Public-Facing Application",
+        "difficulty":  "hard",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+                                "T1566"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Pre-auth gateway exploitation, not phishing."
+    },
+    {
+        "id":  "cti_0019",
+        "cti_sentence":  "An unauthenticated attacker exploited a path traversal vulnerability in the company\u0027s SharePoint instance to read sensitive configuration files.",
+        "gold_technique_id":  "T1190",
+        "gold_technique_name":  "Exploit Public-Facing Application",
+        "difficulty":  "hard",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+                                "T1078"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Path traversal via SharePoint; not T1078 since no credentials were used."
+    },
+    {
+        "id":  "cti_0020",
+        "cti_sentence":  "The intrusion set exploited server-side request forgery in the organization\u0027s cloud management portal to pivot to internal services.",
+        "gold_technique_id":  "T1190",
+        "gold_technique_name":  "Exploit Public-Facing Application",
+        "difficulty":  "hard",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+                                "T1021"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "SSRF in cloud management portal for initial access; subsequent internal pivoting would be T1021."
+    },
+    {
+        "id":  "cti_0021",
+        "cti_sentence":  "The attacker authenticated to the corporate VPN using stolen employee credentials obtained from a data breach.",
+        "gold_technique_id":  "T1078",
+        "gold_technique_name":  "Valid Accounts",
+        "difficulty":  "easy",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Use of legitimate credentials from a data breach."
+    },
+    {
+        "id":  "cti_0022",
+        "cti_sentence":  "Office 365 sign-ins succeeded from unusual geolocations using legitimate employee usernames and passwords.",
+        "gold_technique_id":  "T1078",
+        "gold_technique_name":  "Valid Accounts",
+        "difficulty":  "easy",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Access uses valid usernames and passwords."
+    },
+    {
+        "id":  "cti_0023",
+        "cti_sentence":  "The adversary used a service account with excessive privileges to move laterally and access file shares across the domain.",
+        "gold_technique_id":  "T1078",
+        "gold_technique_name":  "Valid Accounts",
+        "difficulty":  "easy",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+                                "T1021"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Abuse of a legitimate service account."
+    },
+    {
+        "id":  "cti_0024",
+        "cti_sentence":  "After initial compromise, the attacker pivoted by reusing domain credentials found in memory to authenticate to additional hosts.",
+        "gold_technique_id":  "T1078",
+        "gold_technique_name":  "Valid Accounts",
+        "difficulty":  "medium",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+                                "T1003",
+                                "T1021"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Credential reuse (T1078) rather than credential dumping (T1003); valid credentials are used for access."
+    },
+    {
+        "id":  "cti_0025",
+        "cti_sentence":  "The attacker compromised a local administrator account and used it to authenticate to multiple workstations on the same subnet.",
+        "gold_technique_id":  "T1078",
+        "gold_technique_name":  "Valid Accounts",
+        "difficulty":  "medium",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+                                "T1021"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Local admin credential reuse."
+    },
+    {
+        "id":  "cti_0026",
+        "cti_sentence":  "An insider threat actor used their legitimate privileged account after hours to exfiltrate sensitive documents.",
+        "gold_technique_id":  "T1078",
+        "gold_technique_name":  "Valid Accounts",
+        "difficulty":  "medium",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Insider using their own valid account; no exploitation involved."
+    },
+    {
+        "id":  "cti_0027",
+        "cti_sentence":  "The threat actor logged in through the public-facing RDP service using a valid domain account whose credentials had been previously phished.",
+        "gold_technique_id":  "T1078",
+        "gold_technique_name":  "Valid Accounts",
+        "difficulty":  "medium",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+                                "T1566",
+                                "T1021"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "The current action is using valid credentials; T1566 was the prior collection step."
+    },
+    {
+        "id":  "cti_0028",
+        "cti_sentence":  "Forensics revealed that the adversary used a dormant IT service account, forgotten by administrators, to authenticate to the domain controller.",
+        "gold_technique_id":  "T1078",
+        "gold_technique_name":  "Valid Accounts",
+        "difficulty":  "hard",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+                                "T1003.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Dormant account abuse is valid account use; no dumping was required."
+    },
+    {
+        "id":  "cti_0029",
+        "cti_sentence":  "The intruders signed into an internet-exposed network appliance with the vendor\u0027s default administrator credentials.",
+        "gold_technique_id":  "T1078",
+        "gold_technique_name":  "Valid Accounts",
+        "difficulty":  "hard",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+                                "T1190"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Default credentials still count as valid accounts."
+    },
+    {
+        "id":  "cti_0030",
+        "cti_sentence":  "The adversary authenticated to the cloud console using API keys discovered in a public GitHub repository.",
+        "gold_technique_id":  "T1078",
+        "gold_technique_name":  "Valid Accounts",
+        "difficulty":  "hard",
+        "context_group":  "Initial Access",
+        "confusable_with":  [
+                                "T1566"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Exposed API keys are valid credentials; no phishing or exploitation involved."
+    },
+    {
+        "id":  "cti_0031",
+        "cti_sentence":  "cmd.exe ran a short chain of shell commands to enumerate files and stage data.",
+        "gold_technique_id":  "T1059",
+        "gold_technique_name":  "Command and Scripting Interpreter",
+        "difficulty":  "easy",
+        "context_group":  "Execution",
+        "confusable_with":  [
+                                "T1059.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Execution occurs through cmd.exe, not PowerShell."
+    },
+    {
+        "id":  "cti_0032",
+        "cti_sentence":  "The attacker dropped a bash script that enumerated running processes and opened a reverse shell to the C2 server.",
+        "gold_technique_id":  "T1059",
+        "gold_technique_name":  "Command and Scripting Interpreter",
+        "difficulty":  "easy",
+        "context_group":  "Execution",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Bash is a Unix shell scripting interpreter."
+    },
+    {
+        "id":  "cti_0033",
+        "cti_sentence":  "Malicious VBScript code embedded in an Office document was executed by the scripting host to download additional payloads.",
+        "gold_technique_id":  "T1059",
+        "gold_technique_name":  "Command and Scripting Interpreter",
+        "difficulty":  "easy",
+        "context_group":  "Execution",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "VBScript via Windows Script Host."
+    },
+    {
+        "id":  "cti_0034",
+        "cti_sentence":  "Intrusion logs captured a Python script that was executed on the victim host to perform network reconnaissance.",
+        "gold_technique_id":  "T1059",
+        "gold_technique_name":  "Command and Scripting Interpreter",
+        "difficulty":  "medium",
+        "context_group":  "Execution",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Python is a scripting interpreter; not PowerShell-specific."
+    },
+    {
+        "id":  "cti_0035",
+        "cti_sentence":  "A JScript file was run via wscript.exe to download and launch a second-stage implant from the internet.",
+        "gold_technique_id":  "T1059",
+        "gold_technique_name":  "Command and Scripting Interpreter",
+        "difficulty":  "medium",
+        "context_group":  "Execution",
+        "confusable_with":  [
+                                "T1105"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "JScript scripting for execution; the download is secondary (T1105), primary behavior is script execution."
+    },
+    {
+        "id":  "cti_0036",
+        "cti_sentence":  "The implant executed system commands using the shell() API call to perform discovery and install persistence mechanisms.",
+        "gold_technique_id":  "T1059",
+        "gold_technique_name":  "Command and Scripting Interpreter",
+        "difficulty":  "medium",
+        "context_group":  "Execution",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Generic shell command execution via scripting API."
+    },
+    {
+        "id":  "cti_0037",
+        "cti_sentence":  "A malicious macro invoked the Windows command processor to run a batch file that performed host enumeration.",
+        "gold_technique_id":  "T1059",
+        "gold_technique_name":  "Command and Scripting Interpreter",
+        "difficulty":  "medium",
+        "context_group":  "Execution",
+        "confusable_with":  [
+                                "T1059.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Batch file execution via cmd.exe; not PowerShell."
+    },
+    {
+        "id":  "cti_0038",
+        "cti_sentence":  "The adversary used an AutoIt script compiled into an executable to interact with the operating system and create persistence.",
+        "gold_technique_id":  "T1059",
+        "gold_technique_name":  "Command and Scripting Interpreter",
+        "difficulty":  "hard",
+        "context_group":  "Execution",
+        "confusable_with":  [
+                                "T1059.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "AutoIt is a scripting language; maps to T1059 generic category."
+    },
+    {
+        "id":  "cti_0039",
+        "cti_sentence":  "A Lua script embedded in the malware provided a flexible execution engine that accepted and ran commands sent from the operator.",
+        "gold_technique_id":  "T1059",
+        "gold_technique_name":  "Command and Scripting Interpreter",
+        "difficulty":  "hard",
+        "context_group":  "Execution",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Lua is a scripting language interpreter; maps to T1059 parent."
+    },
+    {
+        "id":  "cti_0040",
+        "cti_sentence":  "Rather than drop a new binary, the operator executed actions through the host\u0027s built-in scripting engine.",
+        "gold_technique_id":  "T1059",
+        "gold_technique_name":  "Command and Scripting Interpreter",
+        "difficulty":  "hard",
+        "context_group":  "Execution",
+        "confusable_with":  [
+                                "T1059.001",
+                                "T1562.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Generic scripting engine is specified; no PowerShell cue."
+    },
+    {
+        "id":  "cti_0041",
+        "cti_sentence":  "The attacker used PowerShell to download and execute a Cobalt Strike beacon directly in memory.",
+        "gold_technique_id":  "T1059.001",
+        "gold_technique_name":  "PowerShell",
+        "difficulty":  "easy",
+        "context_group":  "Execution",
+        "confusable_with":  [
+                                "T1059",
+                                "T1105"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "PowerShell is explicitly mentioned."
+    },
+    {
+        "id":  "cti_0042",
+        "cti_sentence":  "Event 4104 captured PowerShell running an encoded command that resolved to a reflective DLL loader.",
+        "gold_technique_id":  "T1059.001",
+        "gold_technique_name":  "PowerShell",
+        "difficulty":  "easy",
+        "context_group":  "Execution",
+        "confusable_with":  [
+                                "T1059"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Encoded PowerShell command determines T1059.001."
+    },
+    {
+        "id":  "cti_0043",
+        "cti_sentence":  "Malware invoked powershell.exe with -EncodedCommand to run a base64-encoded payload that established a reverse shell.",
+        "gold_technique_id":  "T1059.001",
+        "gold_technique_name":  "PowerShell",
+        "difficulty":  "easy",
+        "context_group":  "Execution",
+        "confusable_with":  [
+                                "T1059"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "-EncodedCommand is a classic PowerShell obfuscation technique."
+    },
+    {
+        "id":  "cti_0044",
+        "cti_sentence":  "The implant used Invoke-Expression to execute a string containing a remote download and in-memory execution routine.",
+        "gold_technique_id":  "T1059.001",
+        "gold_technique_name":  "PowerShell",
+        "difficulty":  "medium",
+        "context_group":  "Execution",
+        "confusable_with":  [
+                                "T1059",
+                                "T1105"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Invoke-Expression (IEX) is a PowerShell-specific cmdlet."
+    },
+    {
+        "id":  "cti_0045",
+        "cti_sentence":  "A local PowerShell script used WMI classes to spawn a hidden process that launched the next-stage loader.",
+        "gold_technique_id":  "T1059.001",
+        "gold_technique_name":  "PowerShell",
+        "difficulty":  "medium",
+        "context_group":  "Execution",
+        "confusable_with":  [
+                                "T1059"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "PowerShell execution remains primary."
+    },
+    {
+        "id":  "cti_0046",
+        "cti_sentence":  "PowerShell script block logs showed IEX retrieving a memory-resident loader and launching it without writing a file to disk.",
+        "gold_technique_id":  "T1059.001",
+        "gold_technique_name":  "PowerShell",
+        "difficulty":  "medium",
+        "context_group":  "Execution",
+        "confusable_with":  [
+                                "T1059",
+                                "T1105"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Explicit PowerShell execution anchors the label."
+    },
+    {
+        "id":  "cti_0047",
+        "cti_sentence":  "Analysts observed the use of a heavily obfuscated PowerShell one-liner that spawned a meterpreter session upon execution.",
+        "gold_technique_id":  "T1059.001",
+        "gold_technique_name":  "PowerShell",
+        "difficulty":  "medium",
+        "context_group":  "Execution",
+        "confusable_with":  [
+                                "T1059"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Obfuscated PowerShell is still T1059.001."
+    },
+    {
+        "id":  "cti_0048",
+        "cti_sentence":  "The malware launched a new process from within a scripting host, passing base64 arguments to spawn a PowerShell instance.",
+        "gold_technique_id":  "T1059.001",
+        "gold_technique_name":  "PowerShell",
+        "difficulty":  "hard",
+        "context_group":  "Execution",
+        "confusable_with":  [
+                                "T1059"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Spawning a PowerShell instance with base64 args distinguishes this as T1059.001."
+    },
+    {
+        "id":  "cti_0049",
+        "cti_sentence":  "Post-compromise modules were executed through CLR-hosted PowerShell runspaces without launching powershell.exe.",
+        "gold_technique_id":  "T1059.001",
+        "gold_technique_name":  "PowerShell",
+        "difficulty":  "hard",
+        "context_group":  "Execution",
+        "confusable_with":  [
+                                "T1059"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "CLR-hosted runspaces still map to PowerShell."
+    },
+    {
+        "id":  "cti_0050",
+        "cti_sentence":  "Event logs captured a script block containing Invoke-Mimikatz being executed inside a constrained language mode bypass.",
+        "gold_technique_id":  "T1059.001",
+        "gold_technique_name":  "PowerShell",
+        "difficulty":  "hard",
+        "context_group":  "Execution",
+        "confusable_with":  [
+                                "T1003",
+                                "T1059"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "PowerShell script block is T1059.001; Invoke-Mimikatz is the tool but PowerShell execution is the technique."
+    },
+    {
+        "id":  "cti_0051",
+        "cti_sentence":  "The malware used schtasks.exe to create a scheduled task that ran at system startup to maintain persistence.",
+        "gold_technique_id":  "T1053.005",
+        "gold_technique_name":  "Scheduled Task",
+        "difficulty":  "easy",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "schtasks.exe is the Windows tool for managing scheduled tasks."
+    },
+    {
+        "id":  "cti_0052",
+        "cti_sentence":  "Task Scheduler contained a rogue hourly job that invoked a malicious DLL as SYSTEM.",
+        "gold_technique_id":  "T1053.005",
+        "gold_technique_name":  "Scheduled Task",
+        "difficulty":  "easy",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Task Scheduler entry is the persistence mechanism."
+    },
+    {
+        "id":  "cti_0053",
+        "cti_sentence":  "The attacker created a Windows Task Scheduler entry to execute a PowerShell payload after user login.",
+        "gold_technique_id":  "T1053.005",
+        "gold_technique_name":  "Scheduled Task",
+        "difficulty":  "easy",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+                                "T1059.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Task Scheduler for persistence; PowerShell is the payload but T1053.005 is the persistence mechanism."
+    },
+    {
+        "id":  "cti_0054",
+        "cti_sentence":  "An XML task file was discovered in the Windows Task Scheduler directory that launched a RAT executable after reboot.",
+        "gold_technique_id":  "T1053.005",
+        "gold_technique_name":  "Scheduled Task",
+        "difficulty":  "medium",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+                                "T1547.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "XML task file in Task Scheduler is T1053.005; T1547.001 uses Run keys or startup folder."
+    },
+    {
+        "id":  "cti_0055",
+        "cti_sentence":  "The threat actor configured a task using AT.exe to run a download cradle every morning on the compromised server.",
+        "gold_technique_id":  "T1053.005",
+        "gold_technique_name":  "Scheduled Task",
+        "difficulty":  "medium",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "AT.exe is an older Windows task scheduling utility; still T1053.005."
+    },
+    {
+        "id":  "cti_0056",
+        "cti_sentence":  "Post-exploitation activity included registering a new scheduled task to achieve persistence after a reboot.",
+        "gold_technique_id":  "T1053.005",
+        "gold_technique_name":  "Scheduled Task",
+        "difficulty":  "medium",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+                                "T1547.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Scheduled task for post-reboot persistence; T1547.001 would involve registry Run keys."
+    },
+    {
+        "id":  "cti_0057",
+        "cti_sentence":  "The implant modified an existing task in the Task Scheduler to append its executable to the task\u0027s action list.",
+        "gold_technique_id":  "T1053.005",
+        "gold_technique_name":  "Scheduled Task",
+        "difficulty":  "medium",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Hijacking an existing scheduled task is still T1053.005."
+    },
+    {
+        "id":  "cti_0058",
+        "cti_sentence":  "Persistence was tied to a Task Scheduler entry that fired at user logon, rather than a Run key.",
+        "gold_technique_id":  "T1053.005",
+        "gold_technique_name":  "Scheduled Task",
+        "difficulty":  "hard",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+                                "T1547.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Logon trigger comes from Task Scheduler, not Run keys."
+    },
+    {
+        "id":  "cti_0059",
+        "cti_sentence":  "An existing Microsoft maintenance task was modified so the implant ran when the machine became idle.",
+        "gold_technique_id":  "T1053.005",
+        "gold_technique_name":  "Scheduled Task",
+        "difficulty":  "hard",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+                                "T1547.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Task modification is the persistence mechanism."
+    },
+    {
+        "id":  "cti_0060",
+        "cti_sentence":  "An analyst found that the attacker created a task with a hidden flag in the Task Scheduler to periodically beacon to the C2 infrastructure.",
+        "gold_technique_id":  "T1053.005",
+        "gold_technique_name":  "Scheduled Task",
+        "difficulty":  "hard",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+                                "T1071"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Scheduled task for persistent C2 beaconing; persistence mechanism is T1053.005; C2 traffic is T1071."
+    },
+    {
+        "id":  "cti_0061",
+        "cti_sentence":  "The malware added a registry value to HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run to execute on every user login.",
+        "gold_technique_id":  "T1547.001",
+        "gold_technique_name":  "Registry Run Keys / Startup Folder",
+        "difficulty":  "easy",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+                                "T1112"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Run key in HKCU is the canonical T1547.001 example; T1112 would be modifying registry for other purposes."
+    },
+    {
+        "id":  "cti_0062",
+        "cti_sentence":  "A new shortcut appeared in the user\u0027s Startup folder and launched the RAT at logon.",
+        "gold_technique_id":  "T1547.001",
+        "gold_technique_name":  "Registry Run Keys / Startup Folder",
+        "difficulty":  "easy",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Startup folder placement drives persistence."
+    },
+    {
+        "id":  "cti_0063",
+        "cti_sentence":  "The implant wrote itself to HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce for persistent execution.",
+        "gold_technique_id":  "T1547.001",
+        "gold_technique_name":  "Registry Run Keys / Startup Folder",
+        "difficulty":  "easy",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+                                "T1112"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "RunOnce key is covered by T1547.001."
+    },
+    {
+        "id":  "cti_0064",
+        "cti_sentence":  "The backdoor created a new entry under the All Users startup folder so it would execute for any user who logged into the system.",
+        "gold_technique_id":  "T1547.001",
+        "gold_technique_name":  "Registry Run Keys / Startup Folder",
+        "difficulty":  "medium",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "All Users startup folder modification."
+    },
+    {
+        "id":  "cti_0065",
+        "cti_sentence":  "Registry analysis revealed that an unknown entry had been written to the CurrentVersion\\Run key pointing to a temp directory executable.",
+        "gold_technique_id":  "T1547.001",
+        "gold_technique_name":  "Registry Run Keys / Startup Folder",
+        "difficulty":  "medium",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+                                "T1112"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Suspicious Run key entry; focus is persistence via Run key, not general registry modification."
+    },
+    {
+        "id":  "cti_0066",
+        "cti_sentence":  "The attacker placed a DLL disguised as a font file in the Windows Startup folder to gain persistent execution.",
+        "gold_technique_id":  "T1547.001",
+        "gold_technique_name":  "Registry Run Keys / Startup Folder",
+        "difficulty":  "medium",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+                                "T1053.005"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Startup folder placement; not T1053.005 which uses Task Scheduler."
+    },
+    {
+        "id":  "cti_0067",
+        "cti_sentence":  "The malware added a Run key that invoked a PowerShell one-liner to download and execute a fresh payload on reboot.",
+        "gold_technique_id":  "T1547.001",
+        "gold_technique_name":  "Registry Run Keys / Startup Folder",
+        "difficulty":  "medium",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+                                "T1059.001",
+                                "T1112"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Run key persistence is T1547.001; PowerShell payload execution is T1059.001 but T1547.001 is the persistence mechanism."
+    },
+    {
+        "id":  "cti_0068",
+        "cti_sentence":  "HKCU\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run gained a value named \u0027OneDrive Update\u0027 that pointed to %APPDATA%\\\\odsync.exe.",
+        "gold_technique_id":  "T1547.001",
+        "gold_technique_name":  "Registry Run Keys / Startup Folder",
+        "difficulty":  "hard",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+                                "T1112"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "CurrentVersion Run key persistence."
+    },
+    {
+        "id":  "cti_0069",
+        "cti_sentence":  "A shortcut named \u0027Adobe Updater.lnk\u0027 appeared in the user\u0027s Startup folder and launched a DLL loader from %TEMP% at logon.",
+        "gold_technique_id":  "T1547.001",
+        "gold_technique_name":  "Registry Run Keys / Startup Folder",
+        "difficulty":  "hard",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+                                "T1053.005"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Startup folder artifact determines the label."
+    },
+    {
+        "id":  "cti_0070",
+        "cti_sentence":  "The backdoor ensured persistence by appending its path to the value of an existing Run key, blending in with legitimate startup entries.",
+        "gold_technique_id":  "T1547.001",
+        "gold_technique_name":  "Registry Run Keys / Startup Folder",
+        "difficulty":  "hard",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+                                "T1112",
+                                "T1053.005"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Modifying an existing Run key is T1547.001."
+    },
+    {
+        "id":  "cti_0071",
+        "cti_sentence":  "sc.exe create installed a service that launched the payload at boot.",
+        "gold_technique_id":  "T1543.003",
+        "gold_technique_name":  "Windows Service",
+        "difficulty":  "easy",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Service creation via sc.exe determines the label."
+    },
+    {
+        "id":  "cti_0072",
+        "cti_sentence":  "A new service named \u0027Windows Update Helper\u0027 was installed via the Windows service control manager to achieve persistence.",
+        "gold_technique_id":  "T1543.003",
+        "gold_technique_name":  "Windows Service",
+        "difficulty":  "easy",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Disguised Windows service for persistence."
+    },
+    {
+        "id":  "cti_0073",
+        "cti_sentence":  "The malware registered itself as a Windows service using the New-Service PowerShell cmdlet to run under the LocalSystem account.",
+        "gold_technique_id":  "T1543.003",
+        "gold_technique_name":  "Windows Service",
+        "difficulty":  "easy",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+                                "T1059.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Service creation is T1543.003; PowerShell is the installation method but the persistence mechanism is the service."
+    },
+    {
+        "id":  "cti_0074",
+        "cti_sentence":  "Investigators found a service entry referencing a DLL in the System32 directory that loaded malicious code when the OS started.",
+        "gold_technique_id":  "T1543.003",
+        "gold_technique_name":  "Windows Service",
+        "difficulty":  "medium",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Service DLL for system startup execution."
+    },
+    {
+        "id":  "cti_0075",
+        "cti_sentence":  "The adversary modified an existing legitimate service\u0027s binary path to point to the malware binary.",
+        "gold_technique_id":  "T1543.003",
+        "gold_technique_name":  "Windows Service",
+        "difficulty":  "medium",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+                                "T1112"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Service hijacking by modifying an existing service\u0027s ImagePath is T1543.003."
+    },
+    {
+        "id":  "cti_0076",
+        "cti_sentence":  "A rootkit installed a kernel-mode driver registered as a Windows service to persist across reboots.",
+        "gold_technique_id":  "T1543.003",
+        "gold_technique_name":  "Windows Service",
+        "difficulty":  "medium",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Kernel driver registered as service."
+    },
+    {
+        "id":  "cti_0077",
+        "cti_sentence":  "The threat actor used WMI to create a service-based persistence mechanism by registering a new Win32_Service instance.",
+        "gold_technique_id":  "T1543.003",
+        "gold_technique_name":  "Windows Service",
+        "difficulty":  "medium",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+                                "T1059.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "WMI is the installation vector but service creation is the persistence technique."
+    },
+    {
+        "id":  "cti_0078",
+        "cti_sentence":  "System logs showed an existing service switched to automatic start and its binary path repointed to malware.",
+        "gold_technique_id":  "T1543.003",
+        "gold_technique_name":  "Windows Service",
+        "difficulty":  "hard",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+                                "T1112",
+                                "T1547.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Service config and path change indicate service-based persistence."
+    },
+    {
+        "id":  "cti_0079",
+        "cti_sentence":  "The implant gained persistence by creating a service with a description matching a legitimate Windows component to blend in.",
+        "gold_technique_id":  "T1543.003",
+        "gold_technique_name":  "Windows Service",
+        "difficulty":  "hard",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+                                "T1547.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Masquerading as a legitimate service is T1543.003."
+    },
+    {
+        "id":  "cti_0080",
+        "cti_sentence":  "The threat actor used the Service Control Manager remotely to install a service on a target host for lateral persistence.",
+        "gold_technique_id":  "T1543.003",
+        "gold_technique_name":  "Windows Service",
+        "difficulty":  "hard",
+        "context_group":  "Persistence",
+        "confusable_with":  [
+                                "T1021",
+                                "T1547.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Remote service creation via SCM is T1543.003."
+    },
+    {
+        "id":  "cti_0081",
+        "cti_sentence":  "The attacker ran Mimikatz to dump plaintext credentials and NTLM hashes from memory.",
+        "gold_technique_id":  "T1003",
+        "gold_technique_name":  "OS Credential Dumping",
+        "difficulty":  "easy",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1003.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Mimikatz credential dumping; if LSASS is explicitly mentioned, prefer T1003.001."
+    },
+    {
+        "id":  "cti_0082",
+        "cti_sentence":  "A credential-dumping utility pulled password hashes from the SAM database.",
+        "gold_technique_id":  "T1003",
+        "gold_technique_name":  "OS Credential Dumping",
+        "difficulty":  "easy",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "SAM database dumping is not LSASS-specific."
+    },
+    {
+        "id":  "cti_0083",
+        "cti_sentence":  "The implant extracted credentials from the NTDS.dit file on the domain controller using ntdsutil.",
+        "gold_technique_id":  "T1003",
+        "gold_technique_name":  "OS Credential Dumping",
+        "difficulty":  "easy",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "NTDS.dit extraction is a domain-level credential dumping technique under T1003."
+    },
+    {
+        "id":  "cti_0084",
+        "cti_sentence":  "The adversary leveraged CrackMapExec to remotely dump credential hashes from multiple domain-joined workstations.",
+        "gold_technique_id":  "T1003",
+        "gold_technique_name":  "OS Credential Dumping",
+        "difficulty":  "medium",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1003.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "CrackMapExec can dump via LSASS but the statement doesn\u0027t specify; maps to T1003 parent."
+    },
+    {
+        "id":  "cti_0085",
+        "cti_sentence":  "Using a custom tool, the attacker extracted credential material from the Windows Credential Manager vault.",
+        "gold_technique_id":  "T1003",
+        "gold_technique_name":  "OS Credential Dumping",
+        "difficulty":  "medium",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Credential Manager extraction is T1003; not LSASS."
+    },
+    {
+        "id":  "cti_0086",
+        "cti_sentence":  "The threat actor used a Volume Shadow Copy to make an offline copy of NTDS.dit and extract domain credentials without alerting AV.",
+        "gold_technique_id":  "T1003",
+        "gold_technique_name":  "OS Credential Dumping",
+        "difficulty":  "medium",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "VSS-based NTDS.dit extraction; not LSASS, maps to T1003 parent."
+    },
+    {
+        "id":  "cti_0087",
+        "cti_sentence":  "Registry hive files (SYSTEM, SAM, SECURITY) were exported using reg.exe for offline credential extraction.",
+        "gold_technique_id":  "T1003",
+        "gold_technique_name":  "OS Credential Dumping",
+        "difficulty":  "medium",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1112"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Registry hive export for credential extraction; reg.exe export is T1003, not T1112 (which is registry modification)."
+    },
+    {
+        "id":  "cti_0088",
+        "cti_sentence":  "Attackers dumped credential hashes by making an unauthorized copy of the Active Directory database from a backup.",
+        "gold_technique_id":  "T1003",
+        "gold_technique_name":  "OS Credential Dumping",
+        "difficulty":  "hard",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1003.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Active Directory database backup extraction; not LSASS-specific."
+    },
+    {
+        "id":  "cti_0089",
+        "cti_sentence":  "Replication requests consistent with DCSync were used to obtain password hashes for domain accounts.",
+        "gold_technique_id":  "T1003",
+        "gold_technique_name":  "OS Credential Dumping",
+        "difficulty":  "hard",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1003.001",
+                                "T1558.003"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "DCSync maps to the parent credential-dumping technique."
+    },
+    {
+        "id":  "cti_0090",
+        "cti_sentence":  "The operator used esentutl to copy C:\\\\Windows\\\\NTDS\\\\ntds.dit from a live domain controller and parsed password hashes offline.",
+        "gold_technique_id":  "T1003",
+        "gold_technique_name":  "OS Credential Dumping",
+        "difficulty":  "hard",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1003.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "NTDS.dit extraction, not LSASS access."
+    },
+    {
+        "id":  "cti_0091",
+        "cti_sentence":  "procdump.exe generated a dump of lsass.exe for offline credential extraction.",
+        "gold_technique_id":  "T1003.001",
+        "gold_technique_name":  "LSASS Memory",
+        "difficulty":  "easy",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1003"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "LSASS dump via procdump is explicit."
+    },
+    {
+        "id":  "cti_0092",
+        "cti_sentence":  "Mimikatz sekurlsa::logonpasswords was executed to extract credentials from LSASS process memory.",
+        "gold_technique_id":  "T1003.001",
+        "gold_technique_name":  "LSASS Memory",
+        "difficulty":  "easy",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1003"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "sekurlsa::logonpasswords specifically targets LSASS memory."
+    },
+    {
+        "id":  "cti_0093",
+        "cti_sentence":  "The threat actor created a minidump of the LSASS process using the Windows Task Manager to export credentials.",
+        "gold_technique_id":  "T1003.001",
+        "gold_technique_name":  "LSASS Memory",
+        "difficulty":  "easy",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1003"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "LSASS minidump via Task Manager."
+    },
+    {
+        "id":  "cti_0094",
+        "cti_sentence":  "The malware opened a handle to lsass.exe using OpenProcess with PROCESS_VM_READ access to extract credential material.",
+        "gold_technique_id":  "T1003.001",
+        "gold_technique_name":  "LSASS Memory",
+        "difficulty":  "medium",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1003"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Direct API-level LSASS memory access for credential dumping."
+    },
+    {
+        "id":  "cti_0095",
+        "cti_sentence":  "Attackers used comsvcs.dll\u0027s MiniDump export function to dump LSASS without dropping a known tool to disk.",
+        "gold_technique_id":  "T1003.001",
+        "gold_technique_name":  "LSASS Memory",
+        "difficulty":  "medium",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1003"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "comsvcs.dll MiniDump is a living-off-the-land LSASS dumping technique."
+    },
+    {
+        "id":  "cti_0096",
+        "cti_sentence":  "A custom shellcode injector was used to read the credential cache directly from the lsass.exe process address space.",
+        "gold_technique_id":  "T1003.001",
+        "gold_technique_name":  "LSASS Memory",
+        "difficulty":  "medium",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1003"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Shellcode targeting LSASS address space for credential extraction."
+    },
+    {
+        "id":  "cti_0097",
+        "cti_sentence":  "The attacker exploited a Windows kernel vulnerability to bypass Protected Process Light and gain read access to LSASS memory.",
+        "gold_technique_id":  "T1003.001",
+        "gold_technique_name":  "LSASS Memory",
+        "difficulty":  "medium",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1003",
+                                "T1562.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "PPL bypass specifically to access LSASS memory."
+    },
+    {
+        "id":  "cti_0098",
+        "cti_sentence":  "A signed vulnerable driver was loaded to bypass LSASS protections before dumping the process memory.",
+        "gold_technique_id":  "T1003.001",
+        "gold_technique_name":  "LSASS Memory",
+        "difficulty":  "hard",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1003",
+                                "T1562.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Driver use is secondary; target is LSASS memory."
+    },
+    {
+        "id":  "cti_0099",
+        "cti_sentence":  "Analysts identified an unusual Windows Error Reporting crash dump corresponding to the LSASS process that was subsequently exfiltrated.",
+        "gold_technique_id":  "T1003.001",
+        "gold_technique_name":  "LSASS Memory",
+        "difficulty":  "hard",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1003",
+                                "T1041"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Using Windows Error Reporting to generate an LSASS dump is a less obvious T1003.001 technique."
+    },
+    {
+        "id":  "cti_0100",
+        "cti_sentence":  "The adversary injected a malicious DLL into LSASS to extract stored Kerberos tickets and NTLM hashes.",
+        "gold_technique_id":  "T1003.001",
+        "gold_technique_name":  "LSASS Memory",
+        "difficulty":  "hard",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1003",
+                                "T1558.003"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "DLL injection into LSASS for credential extraction is T1003.001; Kerberos ticket extraction could suggest T1558.003 but the method is LSASS injection."
+    },
+    {
+        "id":  "cti_0101",
+        "cti_sentence":  "The attacker used Rubeus to request Kerberos TGS tickets for all service accounts with registered SPNs.",
+        "gold_technique_id":  "T1558.003",
+        "gold_technique_name":  "Kerberoasting",
+        "difficulty":  "easy",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1003"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Rubeus Kerberoasting is a textbook example."
+    },
+    {
+        "id":  "cti_0102",
+        "cti_sentence":  "The operator enumerated SPNs and requested Kerberos service tickets for offline cracking.",
+        "gold_technique_id":  "T1558.003",
+        "gold_technique_name":  "Kerberoasting",
+        "difficulty":  "easy",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1003"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "SPN enumeration plus TGS requests indicates Kerberoasting."
+    },
+    {
+        "id":  "cti_0103",
+        "cti_sentence":  "The threat actor ran Invoke-Kerberoast to harvest service ticket hashes from Active Directory for cracking.",
+        "gold_technique_id":  "T1558.003",
+        "gold_technique_name":  "Kerberoasting",
+        "difficulty":  "easy",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1003"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Invoke-Kerberoast is a PowerShell tool specifically for Kerberoasting."
+    },
+    {
+        "id":  "cti_0104",
+        "cti_sentence":  "Using a standard domain user account, the adversary requested RC4-encrypted service tickets for highly privileged service accounts.",
+        "gold_technique_id":  "T1558.003",
+        "gold_technique_name":  "Kerberoasting",
+        "difficulty":  "medium",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1003",
+                                "T1078"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "RC4 TGS ticket requests for service accounts is a strong Kerberoasting indicator."
+    },
+    {
+        "id":  "cti_0105",
+        "cti_sentence":  "LDAP was queried for accounts with SPNs; matching TGS tickets were then requested and cracked offline.",
+        "gold_technique_id":  "T1558.003",
+        "gold_technique_name":  "Kerberoasting",
+        "difficulty":  "medium",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1087",
+                                "T1003"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "SPN-focused LDAP query plus ticket cracking determines the label."
+    },
+    {
+        "id":  "cti_0106",
+        "cti_sentence":  "Service ticket hashes extracted from the KDC response were cracked offline using hashcat to recover service account passwords.",
+        "gold_technique_id":  "T1558.003",
+        "gold_technique_name":  "Kerberoasting",
+        "difficulty":  "medium",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1003"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Offline cracking of Kerberos service ticket hashes is the result of Kerberoasting."
+    },
+    {
+        "id":  "cti_0107",
+        "cti_sentence":  "An anomalous number of TGS requests were observed in Windows Security logs, with all requesting the same set of service accounts.",
+        "gold_technique_id":  "T1558.003",
+        "gold_technique_name":  "Kerberoasting",
+        "difficulty":  "medium",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1003"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Bulk TGS requests from a single account is a classic Kerberoasting detection signal."
+    },
+    {
+        "id":  "cti_0108",
+        "cti_sentence":  "An unusual burst of TGS requests targeted newly enumerated backup service SPNs, and the captured ticket hashes were staged for offline cracking.",
+        "gold_technique_id":  "T1558.003",
+        "gold_technique_name":  "Kerberoasting",
+        "difficulty":  "hard",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1078"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Targeted TGS requests and offline cracking."
+    },
+    {
+        "id":  "cti_0109",
+        "cti_sentence":  "Security logs showed repeated TGS requests for MSSQLSvc and HTTP SPNs, and the returned service ticket hashes were later cracked offline.",
+        "gold_technique_id":  "T1558.003",
+        "gold_technique_name":  "Kerberoasting",
+        "difficulty":  "hard",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1078",
+                                "T1003"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "SPN plus TGS hash cracking makes this Kerberoasting."
+    },
+    {
+        "id":  "cti_0110",
+        "cti_sentence":  "The attacker used a low-privileged domain account to collect AES-256 Kerberos service ticket hashes via targeted SPN requests.",
+        "gold_technique_id":  "T1558.003",
+        "gold_technique_name":  "Kerberoasting",
+        "difficulty":  "hard",
+        "context_group":  "Credential Access",
+        "confusable_with":  [
+                                "T1003",
+                                "T1003.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "AES-256 TGS ticket collection via SPN requests; differentiable from T1003 by method."
+    },
+    {
+        "id":  "cti_0111",
+        "cti_sentence":  "The malware disabled Windows Defender using PowerShell\u0027s Set-MpPreference cmdlet before downloading additional payloads.",
+        "gold_technique_id":  "T1562.001",
+        "gold_technique_name":  "Impair Defenses",
+        "difficulty":  "easy",
+        "context_group":  "Defense Evasion",
+        "confusable_with":  [
+                                "T1112"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Disabling Windows Defender is the quintessential T1562.001 example."
+    },
+    {
+        "id":  "cti_0112",
+        "cti_sentence":  "Windows Security Center was stopped and real-time protection was turned off before the next stage ran.",
+        "gold_technique_id":  "T1562.001",
+        "gold_technique_name":  "Impair Defenses",
+        "difficulty":  "easy",
+        "context_group":  "Defense Evasion",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Security tooling is intentionally disabled."
+    },
+    {
+        "id":  "cti_0113",
+        "cti_sentence":  "Before deploying ransomware, the attacker used a batch script to disable Windows Firewall and terminate AV processes.",
+        "gold_technique_id":  "T1562.001",
+        "gold_technique_name":  "Impair Defenses",
+        "difficulty":  "easy",
+        "context_group":  "Defense Evasion",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "AV termination and firewall disabling to prepare for ransomware deployment."
+    },
+    {
+        "id":  "cti_0114",
+        "cti_sentence":  "The adversary modified Windows Defender exclusion policies to add the malware\u0027s directory, preventing it from being scanned.",
+        "gold_technique_id":  "T1562.001",
+        "gold_technique_name":  "Impair Defenses",
+        "difficulty":  "medium",
+        "context_group":  "Defense Evasion",
+        "confusable_with":  [
+                                "T1112"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Adding exclusion paths is defense impairment; the registry modification is the mechanism but the goal is T1562.001."
+    },
+    {
+        "id":  "cti_0115",
+        "cti_sentence":  "The threat actor uninstalled the EDR agent by running the vendor\u0027s uninstaller with administrative privileges.",
+        "gold_technique_id":  "T1562.001",
+        "gold_technique_name":  "Impair Defenses",
+        "difficulty":  "medium",
+        "context_group":  "Defense Evasion",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Uninstalling EDR is a common T1562.001 pre-ransomware step."
+    },
+    {
+        "id":  "cti_0116",
+        "cti_sentence":  "The EDR sensor service was stopped and its startup type changed to Disabled before the encryption phase began.",
+        "gold_technique_id":  "T1562.001",
+        "gold_technique_name":  "Impair Defenses",
+        "difficulty":  "medium",
+        "context_group":  "Defense Evasion",
+        "confusable_with":  [
+                                "T1543.003"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Security service disablement is primary."
+    },
+    {
+        "id":  "cti_0117",
+        "cti_sentence":  "The implant killed all processes matching known endpoint security vendor names to prevent detection during lateral movement.",
+        "gold_technique_id":  "T1562.001",
+        "gold_technique_name":  "Impair Defenses",
+        "difficulty":  "medium",
+        "context_group":  "Defense Evasion",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Process termination of security software."
+    },
+    {
+        "id":  "cti_0118",
+        "cti_sentence":  "The threat actor used Group Policy to push a policy that disabled Windows Defender across all workstations in the domain.",
+        "gold_technique_id":  "T1562.001",
+        "gold_technique_name":  "Impair Defenses",
+        "difficulty":  "hard",
+        "context_group":  "Defense Evasion",
+        "confusable_with":  [
+                                "T1112"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Domain-wide defense disabling via GPO."
+    },
+    {
+        "id":  "cti_0119",
+        "cti_sentence":  "The attacker exploited a signed vulnerable driver to terminate the EDR kernel driver and prevent security monitoring.",
+        "gold_technique_id":  "T1562.001",
+        "gold_technique_name":  "Impair Defenses",
+        "difficulty":  "hard",
+        "context_group":  "Defense Evasion",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "BYOVD to terminate security driver; direct defense impairment."
+    },
+    {
+        "id":  "cti_0120",
+        "cti_sentence":  "Windows Defender policy keys were changed to set \u0027DisableAntiSpyware\u0027 and \u0027DisableRealtimeMonitoring\u0027.",
+        "gold_technique_id":  "T1562.001",
+        "gold_technique_name":  "Impair Defenses",
+        "difficulty":  "hard",
+        "context_group":  "Defense Evasion",
+        "confusable_with":  [
+                                "T1112"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Registry edits serve a defense-impairment goal."
+    },
+    {
+        "id":  "cti_0121",
+        "cti_sentence":  "The malware modified the HKLM\\SYSTEM\\CurrentControlSet\\Services key to alter the service configuration of a legitimate process.",
+        "gold_technique_id":  "T1112",
+        "gold_technique_name":  "Modify Registry",
+        "difficulty":  "easy",
+        "context_group":  "Defense Evasion",
+        "confusable_with":  [
+                                "T1543.003"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Registry modification of service config; T1543.003 focuses on creating/modifying services for persistence."
+    },
+    {
+        "id":  "cti_0122",
+        "cti_sentence":  "reg.exe created a DWORD that disabled User Account Control.",
+        "gold_technique_id":  "T1112",
+        "gold_technique_name":  "Modify Registry",
+        "difficulty":  "easy",
+        "context_group":  "Defense Evasion",
+        "confusable_with":  [
+                                "T1562.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Registry modification is the primary behavior."
+    },
+    {
+        "id":  "cti_0123",
+        "cti_sentence":  "The threat actor used reg.exe to add a new registry entry to store encrypted configuration data for the implant.",
+        "gold_technique_id":  "T1112",
+        "gold_technique_name":  "Modify Registry",
+        "difficulty":  "easy",
+        "context_group":  "Defense Evasion",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Using registry to store implant config data."
+    },
+    {
+        "id":  "cti_0124",
+        "cti_sentence":  "The malware modified the EnableLUA DWORD value in the registry to bypass UAC prompts without triggering a visible dialog.",
+        "gold_technique_id":  "T1112",
+        "gold_technique_name":  "Modify Registry",
+        "difficulty":  "medium",
+        "context_group":  "Defense Evasion",
+        "confusable_with":  [
+                                "T1562.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Registry key modification to bypass UAC; T1562.001 is about disabling security tools."
+    },
+    {
+        "id":  "cti_0125",
+        "cti_sentence":  "An encrypted C2 configuration blob was written into a custom value under HKCU\\\\Software\\\\Microsoft\\\\Sync\\\\Settings.",
+        "gold_technique_id":  "T1112",
+        "gold_technique_name":  "Modify Registry",
+        "difficulty":  "medium",
+        "context_group":  "Defense Evasion",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Registry-backed configuration storage."
+    },
+    {
+        "id":  "cti_0126",
+        "cti_sentence":  "The adversary added a registry key to enable WDigest authentication so that plaintext credentials would be cached in memory.",
+        "gold_technique_id":  "T1112",
+        "gold_technique_name":  "Modify Registry",
+        "difficulty":  "medium",
+        "context_group":  "Defense Evasion",
+        "confusable_with":  [
+                                "T1003"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Enabling WDigest via registry is T1112; credential extraction that follows is T1003."
+    },
+    {
+        "id":  "cti_0127",
+        "cti_sentence":  "The malware wrote encoded payload bytes directly into a registry value and used a loader to decode and execute them in memory.",
+        "gold_technique_id":  "T1112",
+        "gold_technique_name":  "Modify Registry",
+        "difficulty":  "medium",
+        "context_group":  "Defense Evasion",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Using registry for fileless payload storage."
+    },
+    {
+        "id":  "cti_0128",
+        "cti_sentence":  "The threat actor manipulated the BootExecute registry value to run code during the Windows boot process before security tools loaded.",
+        "gold_technique_id":  "T1112",
+        "gold_technique_name":  "Modify Registry",
+        "difficulty":  "hard",
+        "context_group":  "Defense Evasion",
+        "confusable_with":  [
+                                "T1547.001",
+                                "T1562.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "BootExecute modification is a registry technique that results in boot-time execution."
+    },
+    {
+        "id":  "cti_0129",
+        "cti_sentence":  "Defender policy values under HKLM\\\\Software\\\\Policies\\\\Microsoft\\\\Windows Defender were edited to suppress cloud-delivered protection.",
+        "gold_technique_id":  "T1112",
+        "gold_technique_name":  "Modify Registry",
+        "difficulty":  "hard",
+        "context_group":  "Defense Evasion",
+        "confusable_with":  [
+                                "T1562.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Registry policy edit is the labeled behavior."
+    },
+    {
+        "id":  "cti_0130",
+        "cti_sentence":  "The implant changed the Hidden and HideFileExt values under Explorer\\\\Advanced so its dropped files were less visible to the user.",
+        "gold_technique_id":  "T1112",
+        "gold_technique_name":  "Modify Registry",
+        "difficulty":  "hard",
+        "context_group":  "Defense Evasion",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Registry configuration tampering."
+    },
+    {
+        "id":  "cti_0131",
+        "cti_sentence":  "net user /domain was executed to list domain user accounts.",
+        "gold_technique_id":  "T1087",
+        "gold_technique_name":  "Account Discovery",
+        "difficulty":  "easy",
+        "context_group":  "Discovery",
+        "confusable_with":  [
+                                "T1018"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "User-account enumeration is explicit."
+    },
+    {
+        "id":  "cti_0132",
+        "cti_sentence":  "Get-ADGroupMember was used to list the accounts belonging to the Domain Admins and Backup Operators groups.",
+        "gold_technique_id":  "T1087",
+        "gold_technique_name":  "Account Discovery",
+        "difficulty":  "easy",
+        "context_group":  "Discovery",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Enumerates accounts and group membership."
+    },
+    {
+        "id":  "cti_0133",
+        "cti_sentence":  "The implant queried LDAP to retrieve a list of all enabled user accounts and their associated group memberships.",
+        "gold_technique_id":  "T1087",
+        "gold_technique_name":  "Account Discovery",
+        "difficulty":  "easy",
+        "context_group":  "Discovery",
+        "confusable_with":  [
+                                "T1018"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "LDAP query for user account enumeration."
+    },
+    {
+        "id":  "cti_0134",
+        "cti_sentence":  "The adversary used Get-ADUser to harvest a list of Active Directory accounts including last logon times and password expiry dates.",
+        "gold_technique_id":  "T1087",
+        "gold_technique_name":  "Account Discovery",
+        "difficulty":  "medium",
+        "context_group":  "Discovery",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "PowerShell AD module for user enumeration."
+    },
+    {
+        "id":  "cti_0135",
+        "cti_sentence":  "The threat actor used BloodHound to map user accounts, their group memberships, and privilege delegation paths in the domain.",
+        "gold_technique_id":  "T1087",
+        "gold_technique_name":  "Account Discovery",
+        "difficulty":  "medium",
+        "context_group":  "Discovery",
+        "confusable_with":  [
+                                "T1018"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "BloodHound for AD account enumeration; T1018 covers computer discovery."
+    },
+    {
+        "id":  "cti_0136",
+        "cti_sentence":  "The attacker enumerated local accounts on each compromised host to identify administrator accounts for credential reuse.",
+        "gold_technique_id":  "T1087",
+        "gold_technique_name":  "Account Discovery",
+        "difficulty":  "medium",
+        "context_group":  "Discovery",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Local account enumeration on each host."
+    },
+    {
+        "id":  "cti_0137",
+        "cti_sentence":  "Using \u0027net localgroup administrators\u0027, the attacker identified which users had local admin rights on the compromised workstations.",
+        "gold_technique_id":  "T1087",
+        "gold_technique_name":  "Account Discovery",
+        "difficulty":  "medium",
+        "context_group":  "Discovery",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Local admin group enumeration."
+    },
+    {
+        "id":  "cti_0138",
+        "cti_sentence":  "The directory was queried for msDS-AllowedToDelegateTo values to identify accounts configured for delegation.",
+        "gold_technique_id":  "T1087",
+        "gold_technique_name":  "Account Discovery",
+        "difficulty":  "hard",
+        "context_group":  "Discovery",
+        "confusable_with":  [
+                                "T1558.003",
+                                "T1018"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Delegation-enabled accounts are being enumerated."
+    },
+    {
+        "id":  "cti_0139",
+        "cti_sentence":  "A directory query filtered for enabled service accounts with non-expiring passwords and adminCount=1 before privilege escalation.",
+        "gold_technique_id":  "T1087",
+        "gold_technique_name":  "Account Discovery",
+        "difficulty":  "hard",
+        "context_group":  "Discovery",
+        "confusable_with":  [
+                                "T1558.003",
+                                "T1078"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Focus is identifying target accounts."
+    },
+    {
+        "id":  "cti_0140",
+        "cti_sentence":  "The adversary ran SharpHound to enumerate accounts with the AdminSDHolder protection flag to identify high-value attack targets.",
+        "gold_technique_id":  "T1087",
+        "gold_technique_name":  "Account Discovery",
+        "difficulty":  "hard",
+        "context_group":  "Discovery",
+        "confusable_with":  [
+                                "T1018",
+                                "T1558.003"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "AdminSDHolder account enumeration; T1018 focuses on computer/system discovery."
+    },
+    {
+        "id":  "cti_0141",
+        "cti_sentence":  "A ping sweep across the /24 identified reachable internal hosts.",
+        "gold_technique_id":  "T1018",
+        "gold_technique_name":  "Remote System Discovery",
+        "difficulty":  "easy",
+        "context_group":  "Discovery",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Host discovery is performed through a ping sweep."
+    },
+    {
+        "id":  "cti_0142",
+        "cti_sentence":  "The threat actor ran \u0027net view\u0027 to enumerate network shares and list active computers in the domain.",
+        "gold_technique_id":  "T1018",
+        "gold_technique_name":  "Remote System Discovery",
+        "difficulty":  "easy",
+        "context_group":  "Discovery",
+        "confusable_with":  [
+                                "T1087"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "net view for host/share discovery; T1087 is for user account discovery."
+    },
+    {
+        "id":  "cti_0143",
+        "cti_sentence":  "Nmap was used to scan the internal corporate network, identifying open ports and operating system fingerprints of reachable hosts.",
+        "gold_technique_id":  "T1018",
+        "gold_technique_name":  "Remote System Discovery",
+        "difficulty":  "easy",
+        "context_group":  "Discovery",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Nmap port/OS scanning for remote system discovery."
+    },
+    {
+        "id":  "cti_0144",
+        "cti_sentence":  "The implant queried Active Directory for all computer objects and their associated IP addresses to build a network map.",
+        "gold_technique_id":  "T1018",
+        "gold_technique_name":  "Remote System Discovery",
+        "difficulty":  "medium",
+        "context_group":  "Discovery",
+        "confusable_with":  [
+                                "T1087"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "AD computer object enumeration for host discovery."
+    },
+    {
+        "id":  "cti_0145",
+        "cti_sentence":  "The intruder queried Active Directory for computer objects whose operatingSystem attribute contained \u0027Server\u0027 to identify remote systems worth targeting.",
+        "gold_technique_id":  "T1018",
+        "gold_technique_name":  "Remote System Discovery",
+        "difficulty":  "medium",
+        "context_group":  "Discovery",
+        "confusable_with":  [
+                                "T1087"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Computer-object enumeration, not user discovery."
+    },
+    {
+        "id":  "cti_0146",
+        "cti_sentence":  "The threat actor\u0027s implant sent DNS PTR requests for all IP addresses in the corporate IP range to map the internal network.",
+        "gold_technique_id":  "T1018",
+        "gold_technique_name":  "Remote System Discovery",
+        "difficulty":  "medium",
+        "context_group":  "Discovery",
+        "confusable_with":  [
+                                "T1071"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Reverse DNS lookup for host discovery; T1071 is about C2 communication."
+    },
+    {
+        "id":  "cti_0147",
+        "cti_sentence":  "Using BloodHound\u0027s computer enumeration, the attacker identified all workstations and servers reachable from the compromised account.",
+        "gold_technique_id":  "T1018",
+        "gold_technique_name":  "Remote System Discovery",
+        "difficulty":  "medium",
+        "context_group":  "Discovery",
+        "confusable_with":  [
+                                "T1087"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "BloodHound computer/host enumeration; T1087 is for user account discovery."
+    },
+    {
+        "id":  "cti_0148",
+        "cti_sentence":  "The adversary used WMI queries to enumerate all Win32_ComputerSystem instances across the domain to identify high-value servers.",
+        "gold_technique_id":  "T1018",
+        "gold_technique_name":  "Remote System Discovery",
+        "difficulty":  "hard",
+        "context_group":  "Discovery",
+        "confusable_with":  [
+                                "T1087"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "WMI for remote computer enumeration; T1087 is about user accounts."
+    },
+    {
+        "id":  "cti_0149",
+        "cti_sentence":  "The attacker queried SNMP data from network devices to collect information about connected hosts and their configurations.",
+        "gold_technique_id":  "T1018",
+        "gold_technique_name":  "Remote System Discovery",
+        "difficulty":  "hard",
+        "context_group":  "Discovery",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "SNMP-based host discovery."
+    },
+    {
+        "id":  "cti_0150",
+        "cti_sentence":  "Active Directory site-topology data was queried to locate domain controllers in remote sites before pivoting.",
+        "gold_technique_id":  "T1018",
+        "gold_technique_name":  "Remote System Discovery",
+        "difficulty":  "hard",
+        "context_group":  "Discovery",
+        "confusable_with":  [
+                                "T1087",
+                                "T1021"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "The action discovers remote systems, not accounts."
+    },
+    {
+        "id":  "cti_0151",
+        "cti_sentence":  "RDP sessions from the initially compromised workstation were opened to an internal server.",
+        "gold_technique_id":  "T1021",
+        "gold_technique_name":  "Remote Services",
+        "difficulty":  "easy",
+        "context_group":  "Lateral Movement",
+        "confusable_with":  [
+                                "T1078"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Remote access occurs through RDP."
+    },
+    {
+        "id":  "cti_0152",
+        "cti_sentence":  "The threat actor moved laterally by authenticating to internal hosts via SSH using harvested credentials.",
+        "gold_technique_id":  "T1021",
+        "gold_technique_name":  "Remote Services",
+        "difficulty":  "easy",
+        "context_group":  "Lateral Movement",
+        "confusable_with":  [
+                                "T1078"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "SSH lateral movement."
+    },
+    {
+        "id":  "cti_0153",
+        "cti_sentence":  "SMB connections were used to access administrative shares on remote hosts and deploy backdoors.",
+        "gold_technique_id":  "T1021",
+        "gold_technique_name":  "Remote Services",
+        "difficulty":  "easy",
+        "context_group":  "Lateral Movement",
+        "confusable_with":  [
+                                "T1570"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "SMB administrative shares for lateral access; T1570 is for tool transfer, not just access."
+    },
+    {
+        "id":  "cti_0154",
+        "cti_sentence":  "The adversary used PsExec to remotely execute commands on multiple hosts across the network.",
+        "gold_technique_id":  "T1021",
+        "gold_technique_name":  "Remote Services",
+        "difficulty":  "medium",
+        "context_group":  "Lateral Movement",
+        "confusable_with":  [
+                                "T1570"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "PsExec uses SMB for remote service execution; T1570 would apply if tools were being copied."
+    },
+    {
+        "id":  "cti_0155",
+        "cti_sentence":  "The attacker moved through the environment by using WMI to execute commands on remote hosts in the same network segment.",
+        "gold_technique_id":  "T1021",
+        "gold_technique_name":  "Remote Services",
+        "difficulty":  "medium",
+        "context_group":  "Lateral Movement",
+        "confusable_with":  [
+                                "T1059"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "WMI remote execution for lateral movement; T1059 is about local script execution."
+    },
+    {
+        "id":  "cti_0156",
+        "cti_sentence":  "Lateral movement occurred via VNC connections established between compromised hosts using stolen administrator credentials.",
+        "gold_technique_id":  "T1021",
+        "gold_technique_name":  "Remote Services",
+        "difficulty":  "medium",
+        "context_group":  "Lateral Movement",
+        "confusable_with":  [
+                                "T1078"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "VNC is a remote service; the technique is T1021."
+    },
+    {
+        "id":  "cti_0157",
+        "cti_sentence":  "The threat actor leveraged Windows Remote Management to run commands on a high-value target without using RDP.",
+        "gold_technique_id":  "T1021",
+        "gold_technique_name":  "Remote Services",
+        "difficulty":  "medium",
+        "context_group":  "Lateral Movement",
+        "confusable_with":  [
+                                "T1059.001"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "WinRM is a remote service for lateral movement."
+    },
+    {
+        "id":  "cti_0158",
+        "cti_sentence":  "SSH sessions from the Linux pivot host were opened to internal ESXi management servers using previously obtained administrator credentials.",
+        "gold_technique_id":  "T1021",
+        "gold_technique_name":  "Remote Services",
+        "difficulty":  "hard",
+        "context_group":  "Lateral Movement",
+        "confusable_with":  [
+                                "T1078"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Remote service access drives the label."
+    },
+    {
+        "id":  "cti_0159",
+        "cti_sentence":  "The threat actor used DCOM objects to laterally execute code on a remote machine within the same domain.",
+        "gold_technique_id":  "T1021",
+        "gold_technique_name":  "Remote Services",
+        "difficulty":  "hard",
+        "context_group":  "Lateral Movement",
+        "confusable_with":  [
+                                "T1059"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "DCOM for remote code execution and lateral movement."
+    },
+    {
+        "id":  "cti_0160",
+        "cti_sentence":  "The attacker connected to an administrative share using net use with stolen credentials and executed a malicious binary from the UNC path.",
+        "gold_technique_id":  "T1021",
+        "gold_technique_name":  "Remote Services",
+        "difficulty":  "hard",
+        "context_group":  "Lateral Movement",
+        "confusable_with":  [
+                                "T1570",
+                                "T1078"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Administrative share access and remote execution; T1570 is specifically for tool transfer."
+    },
+    {
+        "id":  "cti_0161",
+        "cti_sentence":  "Mimikatz was copied to a remote host through SMB administrative shares.",
+        "gold_technique_id":  "T1570",
+        "gold_technique_name":  "Lateral Tool Transfer",
+        "difficulty":  "easy",
+        "context_group":  "Lateral Movement",
+        "confusable_with":  [
+                                "T1021",
+                                "T1105"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Tool copy occurs between internal hosts."
+    },
+    {
+        "id":  "cti_0162",
+        "cti_sentence":  "The threat actor used RoboCopy to transfer a toolkit from the initial foothold host to a domain controller over the network.",
+        "gold_technique_id":  "T1570",
+        "gold_technique_name":  "Lateral Tool Transfer",
+        "difficulty":  "easy",
+        "context_group":  "Lateral Movement",
+        "confusable_with":  [
+                                "T1105"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Internal tool transfer to a DC; T1105 would be an external download."
+    },
+    {
+        "id":  "cti_0163",
+        "cti_sentence":  "An adversary used xcopy to transfer malicious executables across the internal network from one compromised system to another.",
+        "gold_technique_id":  "T1570",
+        "gold_technique_name":  "Lateral Tool Transfer",
+        "difficulty":  "easy",
+        "context_group":  "Lateral Movement",
+        "confusable_with":  [
+                                "T1105"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "xcopy for internal tool transfer."
+    },
+    {
+        "id":  "cti_0164",
+        "cti_sentence":  "The implant staged a second-stage payload on a network share accessible to multiple hosts and executed it remotely via PsExec.",
+        "gold_technique_id":  "T1570",
+        "gold_technique_name":  "Lateral Tool Transfer",
+        "difficulty":  "medium",
+        "context_group":  "Lateral Movement",
+        "confusable_with":  [
+                                "T1021",
+                                "T1105"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Staging on a network share for lateral use; T1570 covers internal tool transfer."
+    },
+    {
+        "id":  "cti_0165",
+        "cti_sentence":  "The threat actor used a writeable share on the file server to distribute the ransomware binary to all connected workstations simultaneously.",
+        "gold_technique_id":  "T1570",
+        "gold_technique_name":  "Lateral Tool Transfer",
+        "difficulty":  "medium",
+        "context_group":  "Lateral Movement",
+        "confusable_with":  [
+                                "T1021"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Tool distribution via internal file share."
+    },
+    {
+        "id":  "cti_0166",
+        "cti_sentence":  "Artifacts showed that a custom implant was copied to target hosts\u0027 ADMIN$ share before being launched via remote task creation.",
+        "gold_technique_id":  "T1570",
+        "gold_technique_name":  "Lateral Tool Transfer",
+        "difficulty":  "medium",
+        "context_group":  "Lateral Movement",
+        "confusable_with":  [
+                                "T1053.005",
+                                "T1021"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "ADMIN$ copy is lateral tool transfer; the task creation (T1053.005) is the execution mechanism."
+    },
+    {
+        "id":  "cti_0167",
+        "cti_sentence":  "The adversary leveraged a compromised jump server to relay tools into an air-gapped segment using existing file-share connections.",
+        "gold_technique_id":  "T1570",
+        "gold_technique_name":  "Lateral Tool Transfer",
+        "difficulty":  "medium",
+        "context_group":  "Lateral Movement",
+        "confusable_with":  [
+                                "T1105"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Internal relay of tools via jump server; T1105 would be external download."
+    },
+    {
+        "id":  "cti_0168",
+        "cti_sentence":  "Malicious binaries were transferred to new hosts by embedding them in legitimate IT deployment scripts that ran on schedule.",
+        "gold_technique_id":  "T1570",
+        "gold_technique_name":  "Lateral Tool Transfer",
+        "difficulty":  "hard",
+        "context_group":  "Lateral Movement",
+        "confusable_with":  [
+                                "T1053.005",
+                                "T1105"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Tool transfer via IT deployment scripts; T1570 covers the transfer."
+    },
+    {
+        "id":  "cti_0169",
+        "cti_sentence":  "A payload archive was copied from the first compromised server to three additional internal hosts over ADMIN$ before execution began.",
+        "gold_technique_id":  "T1570",
+        "gold_technique_name":  "Lateral Tool Transfer",
+        "difficulty":  "hard",
+        "context_group":  "Lateral Movement",
+        "confusable_with":  [
+                                "T1105"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Internal host-to-host tool copy."
+    },
+    {
+        "id":  "cti_0170",
+        "cti_sentence":  "Evidence of tool staging was found: a folder of attack utilities was copied from an initial pivot host to five additional servers before the ransomware launch.",
+        "gold_technique_id":  "T1570",
+        "gold_technique_name":  "Lateral Tool Transfer",
+        "difficulty":  "hard",
+        "context_group":  "Lateral Movement",
+        "confusable_with":  [
+                                "T1105",
+                                "T1021"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Toolkit staging across internal hosts before attack; T1105 is for external downloads."
+    },
+    {
+        "id":  "cti_0171",
+        "cti_sentence":  "Beacon traffic used HTTPS to communicate with the C2 and blend in with routine web activity.",
+        "gold_technique_id":  "T1071",
+        "gold_technique_name":  "Application Layer Protocol",
+        "difficulty":  "easy",
+        "context_group":  "C2",
+        "confusable_with":  [
+                                "T1105",
+                                "T1041"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "HTTPS is the command-and-control channel."
+    },
+    {
+        "id":  "cti_0172",
+        "cti_sentence":  "The implant used DNS TXT record lookups to receive commands from its operator, tunneling C2 traffic through DNS.",
+        "gold_technique_id":  "T1071",
+        "gold_technique_name":  "Application Layer Protocol",
+        "difficulty":  "easy",
+        "context_group":  "C2",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "DNS tunneling for C2 is T1071."
+    },
+    {
+        "id":  "cti_0173",
+        "cti_sentence":  "Beacon traffic was identified using HTTP POST requests to a content delivery network domain for C2 communications.",
+        "gold_technique_id":  "T1071",
+        "gold_technique_name":  "Application Layer Protocol",
+        "difficulty":  "easy",
+        "context_group":  "C2",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "HTTP-based C2 beaconing."
+    },
+    {
+        "id":  "cti_0174",
+        "cti_sentence":  "The attacker\u0027s implant communicated via WebSockets over port 443 to evade detection by proxies expecting standard HTTP.",
+        "gold_technique_id":  "T1071",
+        "gold_technique_name":  "Application Layer Protocol",
+        "difficulty":  "medium",
+        "context_group":  "C2",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "WebSocket-based C2 over HTTPS."
+    },
+    {
+        "id":  "cti_0175",
+        "cti_sentence":  "The threat actor used SMTP protocol to send commands to the implant as email attachments, using a legitimate email service as the C2 channel.",
+        "gold_technique_id":  "T1071",
+        "gold_technique_name":  "Application Layer Protocol",
+        "difficulty":  "medium",
+        "context_group":  "C2",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "SMTP as a C2 application layer protocol."
+    },
+    {
+        "id":  "cti_0176",
+        "cti_sentence":  "Network analysis revealed that the implant used HTTP GET requests with base64-encoded parameters in the URL to receive instructions from the C2.",
+        "gold_technique_id":  "T1071",
+        "gold_technique_name":  "Application Layer Protocol",
+        "difficulty":  "medium",
+        "context_group":  "C2",
+        "confusable_with":  [
+                                "T1041"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "HTTP GET-based C2 command retrieval; T1041 is about data exfiltration."
+    },
+    {
+        "id":  "cti_0177",
+        "cti_sentence":  "The implant used DNS subdomain queries to poll for short operator instructions when direct web traffic was blocked.",
+        "gold_technique_id":  "T1071",
+        "gold_technique_name":  "Application Layer Protocol",
+        "difficulty":  "medium",
+        "context_group":  "C2",
+        "confusable_with":  [
+                                "T1041"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "DNS is the application-layer C2 channel."
+    },
+    {
+        "id":  "cti_0178",
+        "cti_sentence":  "The threat actor\u0027s framework communicated using IRC protocol to a compromised legitimate server acting as a relay.",
+        "gold_technique_id":  "T1071",
+        "gold_technique_name":  "Application Layer Protocol",
+        "difficulty":  "hard",
+        "context_group":  "C2",
+        "confusable_with":  [
+
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "IRC for C2 is a less common but documented application layer protocol technique."
+    },
+    {
+        "id":  "cti_0179",
+        "cti_sentence":  "The implant polled GitHub Gist pages over HTTPS and parsed embedded tasking from the page content.",
+        "gold_technique_id":  "T1071",
+        "gold_technique_name":  "Application Layer Protocol",
+        "difficulty":  "hard",
+        "context_group":  "C2",
+        "confusable_with":  [
+                                "T1105"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Gist polling is used for command retrieval, not tool download."
+    },
+    {
+        "id":  "cti_0180",
+        "cti_sentence":  "The backdoor polled a cloud-hosted API over HTTPS and parsed tasking from JSON responses.",
+        "gold_technique_id":  "T1071",
+        "gold_technique_name":  "Application Layer Protocol",
+        "difficulty":  "hard",
+        "context_group":  "C2",
+        "confusable_with":  [
+                                "T1041"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "HTTPS API polling is the C2 behavior."
+    },
+    {
+        "id":  "cti_0181",
+        "cti_sentence":  "certutil.exe fetched a malicious executable from an external URL onto the compromised host.",
+        "gold_technique_id":  "T1105",
+        "gold_technique_name":  "Ingress Tool Transfer",
+        "difficulty":  "easy",
+        "context_group":  "C2",
+        "confusable_with":  [
+                                "T1071",
+                                "T1570"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Payload is retrieved from external infrastructure."
+    },
+    {
+        "id":  "cti_0182",
+        "cti_sentence":  "The malware downloaded a second-stage payload from a remote URL using the Windows BITSAdmin utility.",
+        "gold_technique_id":  "T1105",
+        "gold_technique_name":  "Ingress Tool Transfer",
+        "difficulty":  "easy",
+        "context_group":  "C2",
+        "confusable_with":  [
+                                "T1071"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "BITSAdmin download from external URL."
+    },
+    {
+        "id":  "cti_0183",
+        "cti_sentence":  "PowerShell\u0027s Invoke-WebRequest was used to pull a packed RAT from a public paste site into a temporary directory.",
+        "gold_technique_id":  "T1105",
+        "gold_technique_name":  "Ingress Tool Transfer",
+        "difficulty":  "easy",
+        "context_group":  "C2",
+        "confusable_with":  [
+                                "T1059.001",
+                                "T1071"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "External download via PowerShell is T1105."
+    },
+    {
+        "id":  "cti_0184",
+        "cti_sentence":  "A dropper downloaded additional tools from the attacker\u0027s server over HTTPS before the lateral movement phase began.",
+        "gold_technique_id":  "T1105",
+        "gold_technique_name":  "Ingress Tool Transfer",
+        "difficulty":  "medium",
+        "context_group":  "C2",
+        "confusable_with":  [
+                                "T1071"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Downloading tools from an external server; T1071 is the C2 protocol, T1105 is the tool transfer action."
+    },
+    {
+        "id":  "cti_0185",
+        "cti_sentence":  "The implant fetched a list of additional attack modules from a C2-controlled S3 bucket and loaded them into memory.",
+        "gold_technique_id":  "T1105",
+        "gold_technique_name":  "Ingress Tool Transfer",
+        "difficulty":  "medium",
+        "context_group":  "C2",
+        "confusable_with":  [
+                                "T1071"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Module download from cloud storage; T1105 is the tool transfer."
+    },
+    {
+        "id":  "cti_0186",
+        "cti_sentence":  "The attacker transferred a keylogger and a credential dumper from an external server to the victim host via FTP.",
+        "gold_technique_id":  "T1105",
+        "gold_technique_name":  "Ingress Tool Transfer",
+        "difficulty":  "medium",
+        "context_group":  "C2",
+        "confusable_with":  [
+                                "T1570"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "External tool download via FTP; T1570 is for internal lateral transfer."
+    },
+    {
+        "id":  "cti_0187",
+        "cti_sentence":  "The sample stored an encoded update URL in the registry, then periodically downloaded new payloads from attacker infrastructure.",
+        "gold_technique_id":  "T1105",
+        "gold_technique_name":  "Ingress Tool Transfer",
+        "difficulty":  "medium",
+        "context_group":  "C2",
+        "confusable_with":  [
+                                "T1071",
+                                "T1112"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Registry storage is secondary to external tool retrieval."
+    },
+    {
+        "id":  "cti_0188",
+        "cti_sentence":  "After initial compromise, the implant pulled an in-memory-only agent from the C2 server using a custom binary protocol over port 4444.",
+        "gold_technique_id":  "T1105",
+        "gold_technique_name":  "Ingress Tool Transfer",
+        "difficulty":  "hard",
+        "context_group":  "C2",
+        "confusable_with":  [
+                                "T1071"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "External agent download via custom protocol; T1105 specifically covers tool transfer."
+    },
+    {
+        "id":  "cti_0189",
+        "cti_sentence":  "An attacker-controlled Dropbox account was used to stage and deliver additional payloads to compromised hosts.",
+        "gold_technique_id":  "T1105",
+        "gold_technique_name":  "Ingress Tool Transfer",
+        "difficulty":  "hard",
+        "context_group":  "C2",
+        "confusable_with":  [
+                                "T1071"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Cloud storage for tool delivery; T1071 is for C2 command channels, T1105 is for bringing tools into the environment."
+    },
+    {
+        "id":  "cti_0190",
+        "cti_sentence":  "The threat actor used steganography to hide a second-stage implant inside an image file hosted on a legitimate website, which the malware downloaded and extracted.",
+        "gold_technique_id":  "T1105",
+        "gold_technique_name":  "Ingress Tool Transfer",
+        "difficulty":  "hard",
+        "context_group":  "C2",
+        "confusable_with":  [
+                                "T1071"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Steganographic payload delivery from external site is an advanced T1105 technique."
+    },
+    {
+        "id":  "cti_0191",
+        "cti_sentence":  "The malware sent compressed and encrypted archives of stolen files through its existing HTTPS C2 channel.",
+        "gold_technique_id":  "T1041",
+        "gold_technique_name":  "Exfiltration Over C2 Channel",
+        "difficulty":  "easy",
+        "context_group":  "Exfiltration",
+        "confusable_with":  [
+                                "T1071"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Data exfiltrated via the established C2 channel."
+    },
+    {
+        "id":  "cti_0192",
+        "cti_sentence":  "Stolen credentials were uploaded through the same HTTP POST channel that carried operator tasking.",
+        "gold_technique_id":  "T1041",
+        "gold_technique_name":  "Exfiltration Over C2 Channel",
+        "difficulty":  "easy",
+        "context_group":  "Exfiltration",
+        "confusable_with":  [
+                                "T1071"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Data leaves through an existing C2 path."
+    },
+    {
+        "id":  "cti_0193",
+        "cti_sentence":  "Screen captures and keylog data were periodically sent back to the operator through the same DNS tunnel used for command delivery.",
+        "gold_technique_id":  "T1041",
+        "gold_technique_name":  "Exfiltration Over C2 Channel",
+        "difficulty":  "easy",
+        "context_group":  "Exfiltration",
+        "confusable_with":  [
+                                "T1071"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Data exfiltration over the DNS C2 channel."
+    },
+    {
+        "id":  "cti_0194",
+        "cti_sentence":  "The RAT compressed and chunked sensitive documents before sending them as base64-encoded HTTP responses back to the C2 operator.",
+        "gold_technique_id":  "T1041",
+        "gold_technique_name":  "Exfiltration Over C2 Channel",
+        "difficulty":  "medium",
+        "context_group":  "Exfiltration",
+        "confusable_with":  [
+                                "T1071"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Chunked exfiltration over HTTP C2; distinguishable from T1071 by purpose (data leaving, not command receiving)."
+    },
+    {
+        "id":  "cti_0195",
+        "cti_sentence":  "The backdoor established a reverse tunnel back to the C2 server, through which files were streamed out of the victim network.",
+        "gold_technique_id":  "T1041",
+        "gold_technique_name":  "Exfiltration Over C2 Channel",
+        "difficulty":  "medium",
+        "context_group":  "Exfiltration",
+        "confusable_with":  [
+                                "T1071"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "File streaming through reverse tunnel C2 channel."
+    },
+    {
+        "id":  "cti_0196",
+        "cti_sentence":  "Intelligence data was exfiltrated by the implant by encoding it in DNS query subdomain labels and sending requests to the attacker\u0027s DNS server.",
+        "gold_technique_id":  "T1041",
+        "gold_technique_name":  "Exfiltration Over C2 Channel",
+        "difficulty":  "medium",
+        "context_group":  "Exfiltration",
+        "confusable_with":  [
+                                "T1071"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "DNS exfiltration using the C2 tunnel; the outbound data exfiltration maps to T1041."
+    },
+    {
+        "id":  "cti_0197",
+        "cti_sentence":  "After collecting sensitive files, the malware used the same WebSocket channel it used for receiving tasks to send the collected data back.",
+        "gold_technique_id":  "T1041",
+        "gold_technique_name":  "Exfiltration Over C2 Channel",
+        "difficulty":  "medium",
+        "context_group":  "Exfiltration",
+        "confusable_with":  [
+                                "T1071"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "WebSocket C2 channel reused for exfiltration."
+    },
+    {
+        "id":  "cti_0198",
+        "cti_sentence":  "Collected data was queued and exfiltrated in batches during low-traffic periods over the existing HTTPS beacon channel.",
+        "gold_technique_id":  "T1041",
+        "gold_technique_name":  "Exfiltration Over C2 Channel",
+        "difficulty":  "hard",
+        "context_group":  "Exfiltration",
+        "confusable_with":  [
+                                "T1071"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Purpose is exfiltration over the beacon channel."
+    },
+    {
+        "id":  "cti_0199",
+        "cti_sentence":  "Sensitive email archives were exfiltrated using the implant\u0027s built-in file transfer function, which operated within the same encrypted channel as C2 commands.",
+        "gold_technique_id":  "T1041",
+        "gold_technique_name":  "Exfiltration Over C2 Channel",
+        "difficulty":  "hard",
+        "context_group":  "Exfiltration",
+        "confusable_with":  [
+                                "T1071"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Email archive exfiltration via C2 channel."
+    },
+    {
+        "id":  "cti_0200",
+        "cti_sentence":  "The attacker\u0027s framework multiplexed data exfiltration and command-and-control traffic over a single persistent HTTPS connection to the same C2 endpoint.",
+        "gold_technique_id":  "T1041",
+        "gold_technique_name":  "Exfiltration Over C2 Channel",
+        "difficulty":  "hard",
+        "context_group":  "Exfiltration",
+        "confusable_with":  [
+                                "T1071"
+                            ],
+        "source_type":  "synthetic_mitre_inspired_candidate",
+        "labeling_note":  "Multiplexed C2 and exfiltration traffic; the outbound data portion is T1041."
+    }
+]

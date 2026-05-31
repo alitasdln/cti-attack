@@ -1,0 +1,29 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# outputs (large JSON, reproducible from scripts)
+outputs/
+
+# interim/draft report artifacts
+report/review_pages/
+report/ara_rapor.docx
+report/ara_rapor.pdf
+report/interim_report.pdf
+report/interim_report_draft.md
+report/final_rapor_extracted.txt
+report/final_rapor_2026-05-30_extracted.txt
+report/final_rapor_2026-05-31_extracted.txt
+
+# interim report generator (superseded by gen_final_rapor.py)
+scripts/gen_ara_rapor.py
+
+# dev/debug one-offs
+scripts/_*.py

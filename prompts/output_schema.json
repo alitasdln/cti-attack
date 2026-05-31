@@ -1,0 +1,46 @@
+{
+  "type": "object",
+  "properties": {
+    "technique_id": {
+      "type": "string"
+    },
+    "technique_name": {
+      "type": "string"
+    },
+    "top_3_candidates": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "technique_id": {
+            "type": "string"
+          },
+          "technique_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "technique_id",
+          "technique_name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "confidence": {
+      "type": "number"
+    },
+    "justification": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "technique_id",
+    "technique_name",
+    "top_3_candidates",
+    "confidence",
+    "justification"
+  ],
+  "additionalProperties": false
+}
